@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+    MedQueue Flow is a healthcare appointment and queue platform with public,
+    patient, facility, and root portals. API authorization is authoritative:
+    patients own their records, facility workflows require the appropriate active
+    assignment, and root is database-wide without active-facility context.
+    Read AGENTS.md and applicable workspace instructions before implementation.
+    Use project-local skills when applicable. Use Node.js 22+ and pnpm.
+    Do not include production builds in validation under the current project rule.
+    Never commit credentials, encryption keys, database URLs, private environment
+    files, patient data, or raw database errors. Do not modify generated dist files.
+    Clinical field encryption uses persistent external key files without a cloud
+    dependency. Production backfills require protected recoverable backups, stopped
+    writers, explicit prerequisites, dry preflight, and final verification.
+    Main specs combine source-reviewed and ADR-derived contracts, not deployment completion. Keep
+    production rollout tasks pending until supported by operator evidence.
+    Resolve architecture decisions by complete docs/adr filenames because numeric
+    identifiers repeat. Preserve source fingerprints and explicit supersession
+    notes. ADR acceptance is not runtime conformance or deployment completion.
+
+rules:
+    proposal:
+        - State the concrete problem, affected capabilities, non-goals, and operational impact.
+        - Separate implementation work from production actions requiring operator coordination.
+    design:
+        - Explain authorization, patient privacy, data migration, key recovery, and failure handling where relevant.
+        - Reference source evidence and existing ADRs; do not invent deployment secrets or runtime state.
+    specs:
+        - Use SHALL requirements with concrete WHEN/THEN scenarios including rejected access and failure paths.
+        - Preserve patient, facility, and root scope boundaries and identify any deliberate contract change.
+    tasks:
+        - Include focused validation and documentation; exclude production build checks.
+        - Keep unexecuted production migration, backup verification, and restart tasks unchecked.

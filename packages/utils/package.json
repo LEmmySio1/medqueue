@@ -1,0 +1,27 @@
+{
+    "name": "@medqueue/utils",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "types": "index.ts",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "build": "pnpm exec esbuild ./index.ts --bundle --minify --platform=node --format=esm --outfile=./index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "uuidv7": "^1.2.1"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^24.13.3",
+        "esbuild": "^0.28.2",
+        "typescript": "~6.0.3"
+    }
+}

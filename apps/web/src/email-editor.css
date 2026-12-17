@@ -1,0 +1,20 @@
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
+    background: #ffffff;
+}
+
+.email-editor-frame {
+    min-height: 40rem;
+}
+
+/* Keep the standards-friendly email document centered within its responsive authoring surface. */
+.email-editor-frame .tiptap.ProseMirror .node-container {
+    box-sizing: border-box;
+    width: min(600px, 100%) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding: clamp(1rem, 4vw, 2.5rem) !important;
+}

@@ -1,0 +1,45 @@
+name: Version develop releases
+
+on:
+    push:
+        branches: [develop]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: develop-release-version
+    cancel-in-progress: false
+
+jobs:
+    version:
+        if: github.ref == 'refs/heads/develop'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: develop
+                  fetch-depth: 0
+            - name: Commit and push the release version
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  for attempt in 1 2 3; do
+                    git fetch --no-tags origin refs/heads/develop
+                    git switch --detach FETCH_HEAD
+                    node scripts/version-develop.mjs
+                    if git diff --quiet -- package.json; then
+                      exit 0
+                    fi
+                    version=$(node -p "require('./package.json').version")
+                    git add -- package.json
+                    git commit -m "chore(release): bump version to $version"
+                    if git push origin HEAD:refs/heads/develop; then
+                      exit 0
+                    fi
+                    echo "Version push did not succeed (attempt $attempt)." >&2
+                  done
+                  exit 1

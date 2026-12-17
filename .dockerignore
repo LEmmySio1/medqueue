@@ -1,0 +1,14 @@
+.git
+.agents
+.codex
+node_modules
+**/node_modules
+**/dist
+apps/*/.env
+apps/*/.env.local
+apps/api/src/public/uploads
+docker/.env
+*.log
+
+
+secrets

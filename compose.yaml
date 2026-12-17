@@ -1,0 +1,123 @@
+name: medqueue-flow
+
+x-api-image: &api-image
+    build:
+        context: .
+        dockerfile: apps/api/Dockerfile
+    image: medqueue-flow-api:local
+
+services:
+    db:
+        image: postgres:17-alpine
+        env_file: ./docker/.env
+        ports:
+            - '127.0.0.1:5432:5432'
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            start_period: 10s
+
+    migrate:
+        <<: *api-image
+        env_file: ./docker/.env
+        environment:
+            NODE_ENV: development
+        command: ['pnpm', '--filter', '@medqueue/api', 'db:migrate']
+        depends_on:
+            db:
+                condition: service_healthy
+        restart: 'no'
+
+    api:
+        <<: *api-image
+        env_file: ./docker/.env
+        environment:
+            NODE_ENV: development
+            PORT: 3000
+            CORS_ORIGIN: http://localhost:8080
+            PUBLIC_APP_URL: http://localhost:8080
+            PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+            UPLOAD_POLICY_PATH: /data/upload-policy.json
+            PORTAL_VISUALS_PATH: /data/portal-visuals.json
+            DATA_ENCRYPTION_KEY_FILE: /run/secrets/clinical_key
+        secrets:
+            - clinical_key
+        ports:
+            - '3000:3000'
+        volumes:
+            - api_uploads:/workspace/apps/api/src/public/uploads
+            - api_data:/data
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'node',
+                    '-e',
+                    "fetch('http://localhost:3000/api/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 6
+            start_period: 10s
+
+    worker:
+        <<: *api-image
+        env_file: ./docker/.env
+        environment:
+            NODE_ENV: development
+            PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+            DATA_ENCRYPTION_KEY_FILE: /run/secrets/clinical_key
+        secrets:
+            - clinical_key
+        command: ['node', '--experimental-strip-types', 'src/app/workers/appointmentExpiry.ts']
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+
+    web:
+        build:
+            context: .
+            dockerfile: apps/web/Dockerfile
+            args:
+                VITE_API_URL: http://localhost:3000/api
+        ports:
+            - '8080:80'
+        environment:
+            CSP_API_ORIGIN: http://localhost:3000
+            CSP_REPORT_URI: http://localhost:8080/csp-report
+            CSP_HEADER_NAME: Content-Security-Policy-Report-Only
+            CSP_UPGRADE_INSECURE_REQUESTS: ''
+        depends_on:
+            api:
+                condition: service_healthy
+
+    seed:
+        <<: *api-image
+        profiles: ['seed']
+        env_file: ./docker/.env
+        environment:
+            NODE_ENV: development
+            DATA_ENCRYPTION_KEY_FILE: /run/secrets/clinical_key
+        secrets:
+            - clinical_key
+        command: ['pnpm', '--filter', '@medqueue/api', 'db:seed']
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+        restart: 'no'
+
+volumes:
+    postgres_data:
+    api_uploads:
+    api_data:
+
+secrets:
+    clinical_key:
+        file: ./secrets/crypto.txt

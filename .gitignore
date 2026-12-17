@@ -1,0 +1,49 @@
+
+# Workspaces
+
+./apps/*/node_modules
+./apps/*/.env
+./apps/*/.env.local
+./apps/*/dist
+apps/api/src/public/uploads/avatars
+apps/api/src/public/uploads/announcements
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.local
+.env.*.local
+docker/.env
+*.pem
+.cloudflared/*.json
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+apps/TODO.txt
+plan
+plan/*
+production
+production/*
+
+# Local encryption material must never enter version control.
+/secrets/

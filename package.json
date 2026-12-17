@@ -1,0 +1,49 @@
+{
+    "name": "medqueue-monorepo",
+    "version": "1.4.0",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "format:check": "pnpm exec prettier --check \"apps/{web,api}/{src,tests}/**/*.{ts,tsx,js,jsx,css,scss,json}\" \"packages/utils/src/**/*.{ts,tsx,js,jsx,css,scss,json}\" apps/web/index.html apps/web/vite.config.ts apps/api/drizzle.config.ts packages/utils/index.ts \"!apps/api/src/database/migrations/**\"",
+        "dev:api": "pnpm --filter @medqueue/api run dev",
+        "dev:web": "pnpm --filter @medqueue/web run dev",
+        "dev": "pnpm exec concurrently \"pnpm run dev:api\" \"pnpm run dev:web\" \"pnpm run api:worker\"",
+        "build:prod": "pnpm --filter @medqueue/utils build && pnpm --filter @medqueue/api build:prod && pnpm --filter @medqueue/web build:prod",
+        "bundle:production": "node scripts/bundle-production.mjs",
+        "build:prod:watch": "pnpm build:prod && pnpm --filter @medqueue/api run build:prod:watch",
+        "start:prod:api": "pnpm --filter @medqueue/api prod:start",
+        "start:prod:worker": "pnpm --filter @medqueue/api prod:worker",
+        "pm2:start": "pnpm exec pm2 start ecosystem.config.cjs --env production",
+        "pm2:reload": "pnpm exec pm2 reload ecosystem.config.cjs --env production --update-env",
+        "pm2:stop": "pnpm exec pm2 stop ecosystem.config.cjs",
+        "pm2:delete": "pnpm exec pm2 delete ecosystem.config.cjs",
+        "pm2:status": "pnpm exec pm2 status",
+        "pm2:logs": "pnpm exec pm2 logs medqueue-api medqueue-expiry-worker",
+        "api:worker": "pnpm --filter @medqueue/api run appointments:expiry-worker",
+        "api:db:truncate": "pnpm --filter @medqueue/api run db:truncate",
+        "api:db:migrate": "pnpm --filter @medqueue/api run db:migrate",
+        "api:db:seed": "pnpm --filter @medqueue/api run db:seed",
+        "api:db:seed:heavy-load": "pnpm --filter @medqueue/api run db:seed:heavy-load",
+        "api:db:seed:production": "pnpm --filter @medqueue/api run prod:db:seed",
+        "api:demo": "pnpm run api:db:truncate && pnpm run api:db:seed",
+        "test:web": "pnpm --filter @medqueue/web run test",
+        "test:api": "pnpm --filter @medqueue/api run test",
+        "test": "pnpm exec concurrently \"pnpm run test:web\" \"pnpm run test:api\""
+    },
+    "dependencies": {
+        "pm2": "^6.0.14"
+    },
+    "devDependencies": {
+        "concurrently": "^10.0.5",
+        "prettier": "^3.9.9",
+        "vitest": "^5.0.2"
+    },
+    "engines": {
+        "node": ">=22.0.0",
+        "pnpm": ">=12.0.0"
+    },
+    "packageManager": "pnpm@12.5.1"
+}

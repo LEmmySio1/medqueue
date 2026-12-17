@@ -1,0 +1,190 @@
+:root[data-theme='light'] {
+    color-scheme: light;
+    --portal-canvas: #f8fafc;
+    --portal-surface: #ffffff;
+    --portal-surface-raised: #f8fafc;
+    --portal-input: #ffffff;
+    --portal-text: #17343a;
+    --portal-muted-text: #475569;
+    --portal-border: #cbd5e1;
+    --portal-scrollbar-track: #e2e8f0;
+    --portal-scrollbar-thumb: #0f766e;
+    --portal-scrollbar-thumb-hover: #115e59;
+}
+
+:root[data-theme='light'] body {
+    background: var(--portal-canvas);
+    color: var(--portal-text);
+}
+
+/* Light surfaces keep text crisp without decorative shadows. */
+:root[data-theme='light'] * {
+    text-shadow: none !important;
+}
+
+:root[data-theme='light'] body {
+    a,
+    button {
+        transition: all 0.3s ease !important;
+    }
+}
+
+/* Keep portal scroll regions visible without making the light workspace feel heavy. */
+:root[data-theme='light'] .portal-shell {
+    scrollbar-color: var(--portal-scrollbar-thumb) var(--portal-scrollbar-track);
+    scrollbar-width: thin;
+}
+
+:root[data-theme='light'] .portal-shell *::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+}
+
+:root[data-theme='light'] .portal-shell *::-webkit-scrollbar-track {
+    background: var(--portal-scrollbar-track);
+}
+
+:root[data-theme='light'] .portal-shell *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--portal-scrollbar-track);
+    border-radius: 9999px;
+    background: var(--portal-scrollbar-thumb);
+}
+
+:root[data-theme='light'] .portal-shell *::-webkit-scrollbar-thumb:hover {
+    background: var(--portal-scrollbar-thumb-hover);
+}
+
+/* Shared controls use explicit surface tokens so action-button safeguards do not restyle form controls. */
+:root[data-theme='light'] .shared-dropdown__trigger--default {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-input) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__trigger--integrated {
+    background-color: transparent !important;
+    color: #115e59 !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__trigger--default:hover:not(:disabled),
+:root[data-theme='light'] .shared-dropdown__trigger--default[aria-expanded='true'] {
+    border-color: #0f766e !important;
+    background-color: #f0fdfa !important;
+}
+
+:root[data-theme='light'] .shared-dropdown-panel {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__search {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-input) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__option {
+    border-color: #e2e8f0 !important;
+    background-color: var(--portal-surface) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__option[aria-selected='true'],
+:root[data-theme='light'] .shared-dropdown__option[data-highlighted='true'],
+:root[data-theme='light'] .shared-dropdown__option:hover {
+    background-color: #ccfbf1 !important;
+    color: #134e4a !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__option-label {
+    color: #17343a !important;
+}
+
+:root[data-theme='light'] .shared-dropdown__option-description,
+:root[data-theme='light'] .shared-dropdown__empty {
+    color: #475569 !important;
+}
+
+:root[data-theme='light'] .tabbed-ui--surface {
+    border-color: #99f6e4 !important;
+    background-color: #f0fdfa !important;
+}
+
+:root[data-theme='light'] .portal-page-actions {
+    border-color: var(--portal-border) !important;
+    background-color: #f1f5f9 !important;
+}
+
+:root[data-theme='light'] .theme-switch__track {
+    border-color: #9ed5ce;
+    background-color: #d9f3ee;
+    color: #0f766e;
+}
+
+:root[data-theme='light'] .theme-switch[aria-checked='true'] .theme-switch__track {
+    border-color: #0f766e;
+    background-color: #115e59;
+    color: #ccfbf1;
+}
+
+:root[data-theme='light'] .theme-switch__thumb {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgb(15 118 110 / 0.28);
+}
+
+/* Shared overlays and feedback keep a consistent clinical surface in the light portal. */
+:root[data-theme='light'] .portal-modal__panel,
+:root[data-theme='light'] .account-menu-panel,
+:root[data-theme='light'] .notification-bell-panel {
+    border-color: #cbd5e1 !important;
+    background-color: var(--portal-surface) !important;
+    box-shadow: 0 16px 36px rgb(23 52 58 / 0.16) !important;
+}
+
+:root[data-theme='light'] .portal-modal :is(header, footer) {
+    border-color: #e2e8f0 !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='light'] :is(.account-menu-trigger, .notification-bell-trigger) {
+    border-color: #9ed5ce !important;
+    background-color: #d9f3ee !important;
+    color: #0f766e !important;
+}
+
+:root[data-theme='light'] :is(.account-menu-trigger, .notification-bell-trigger):hover,
+:root[data-theme='light'] :is(.account-menu-trigger, .notification-bell-trigger)[aria-expanded='true'] {
+    border-color: #0f766e !important;
+    background-color: #bfe8e0 !important;
+}
+
+:root[data-theme='light'] .account-menu-panel > :first-child {
+    border-color: #e2eeee !important;
+    background-color: #f1fbf9 !important;
+}
+
+:root[data-theme='light'] :is(.account-menu-avatar, .account-menu-role) {
+    background-color: #d9f3ee !important;
+    color: #0f766e !important;
+}
+
+:root[data-theme='light'] .account-menu-panel :is(a, button):hover,
+:root[data-theme='light'] .account-menu-panel :is(a, button):focus-visible,
+:root[data-theme='light'] .notification-bell-panel > ul > li > button:hover,
+:root[data-theme='light'] .notification-bell-panel > ul > li > button:focus-visible {
+    background-color: #f0faf8 !important;
+}
+
+:root[data-theme='light'] .notification-bell-header {
+    border-color: #0f766e !important;
+    background-color: #103c43 !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme='light'] .notification-bell-panel > ul > li {
+    border-color: #e2e8f0 !important;
+}
+
+:root[data-theme='light'] :is(.portal-alert, .portal-notice) {
+    box-shadow: 0 1px 2px rgb(15 118 110 / 0.08);
+}

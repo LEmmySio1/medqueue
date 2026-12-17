@@ -1,0 +1,861 @@
+import { beforeAll, afterAll, beforeEach, afterEach, describe, test, expect, vi } from 'vitest';
+import type { Request, Response } from 'express';
+import pg from 'pg';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { appointmentBookingWindow } from '@medqueue/utils';
+import { readFileSync } from 'node:fs';
+
+const state = vi.hoisted(() => ({
+    db: undefined as NodePgDatabase | undefined,
+    client: undefined as pg.Client | undefined,
+}));
+vi.mock('../../src/database/database.ts', () => ({
+    dbConnection: {
+        execute: (...args: Parameters<NodePgDatabase['execute']>) => state.db!.execute(...args),
+        select: (...args: Parameters<NodePgDatabase['select']>) => state.db!.select(...args),
+        selectDistinct: (...args: Parameters<NodePgDatabase['selectDistinct']>) => state.db!.selectDistinct(...args),
+        insert: (...args: Parameters<NodePgDatabase['insert']>) => state.db!.insert(...args),
+        transaction: async (fn: (tx: NodePgDatabase) => Promise<unknown>) => {
+            await state.client!.query('savepoint controller_operation');
+            try {
+                // The transaction handed to the callback supports nesting (savepoints), as drizzle's tx.transaction does.
+                const tx = Object.assign(Object.create(state.db!), {
+                    transaction: async (inner: (nested: NodePgDatabase) => Promise<unknown>) => {
+                        await state.client!.query('savepoint nested_operation');
+                        try {
+                            const nested = await inner(tx);
+                            await state.client!.query('release savepoint nested_operation');
+                            return nested;
+                        } catch (error) {
+                            await state.client!.query('rollback to savepoint nested_operation');
+                            throw error;
+                        }
+                    },
+                }) as NodePgDatabase;
+                const result = await fn(tx);
+                await state.client!.query('release savepoint controller_operation');
+                return result;
+            } catch (error) {
+                await state.client!.query('rollback to savepoint controller_operation');
+                throw error;
+            }
+        },
+    },
+    pgPool: {},
+}));
+vi.mock('../../src/app/services/NotificationService.ts', () => ({ createNotification: vi.fn(async () => {}) }));
+vi.mock('../../src/app/services/HtmlPdf.ts', () => ({ renderHtmlPdf: vi.fn() }));
+vi.mock('../../src/app/services/EmailService.ts', () => ({
+    sendAppointmentNotificationEmail: vi.fn(),
+    sendFacilityMemberWelcomeEmail: vi.fn(),
+    sendFacilityScheduleEmail: vi.fn(),
+    sendRegistrationWelcomeEmail: vi.fn(),
+}));
+vi.mock('../../src/app/services/RealtimeEventService.ts', () => ({ recordRealtimeEvent: vi.fn(async () => 'event') }));
+import { recordRealtimeEvent } from '../../src/app/services/RealtimeEventService.ts';
+import { facilityDashboardMetrics } from '../../src/app/services/FacilityDashboardMetrics.ts';
+import Controller from '../../src/app/controllers/PortalController.ts';
+import { createNotification } from '../../src/app/services/NotificationService.ts';
+
+type Actor = { userId: number; role: string };
+const patient = { userId: 3, role: 'patient' },
+    admin = { userId: 4, role: 'admin' };
+const today = appointmentBookingWindow().from;
+const next = new Date(today + 'T00:00:00Z');
+next.setUTCDate(next.getUTCDate() + 7);
+const date = next.toISOString().slice(0, 10);
+async function call(
+    method: (req: Request, res: Response) => Promise<void>,
+    actor: Actor,
+    body: Record<string, unknown>,
+    appointmentId = '1',
+    query: Request['query'] = {},
+) {
+    let status = 200,
+        result: unknown;
+    const response = {
+        setHeader: vi.fn(),
+        status(code: number) {
+            status = code;
+            return this;
+        },
+        json(value: unknown) {
+            result = value;
+            return this;
+        },
+    } as Response;
+    await method({ authenticatedUser: actor, body, query, params: { appointmentId } } as unknown as Request, response);
+    return { status, result };
+}
+describe.runIf(!!process.env.REFERRAL_TEST_DATABASE_URL)('appointment controller scheduling regressions', () => {
+    let client: pg.Client;
+    beforeAll(async () => {
+        client = new pg.Client({ connectionString: process.env.REFERRAL_TEST_DATABASE_URL });
+        await client.connect();
+        state.client = client;
+        state.db = drizzle({ client });
+    });
+    afterAll(async () => {
+        await client?.end();
+    });
+    beforeEach(async () => {
+        await client.query('begin');
+        await client.query(`
+            create temp table facilities(id integer primary key,is_active boolean default true);
+            create temp table users(id bigint generated by default as identity (start with 20) primary key,is_active boolean default true,deleted_at timestamptz,email_address text unique);
+            create temp table doctors(id integer primary key,user_id bigint,is_active boolean default true,deleted_at timestamptz);
+            create temp table doctor_facilities(doctor_id integer,facility_id integer,is_active boolean default true);
+            create temp table staff_facilities(user_id bigint,facility_id integer,is_active boolean default true);
+            create temp table roles(id integer primary key,code text);
+            create temp table user_roles(user_id bigint,role_id integer,deleted_at timestamptz);
+            create temp table doctor_schedule_presets(facility_id integer,is_active boolean,starts_on date,generated_through date);
+            create temp table doctor_schedules(id integer primary key,facility_id integer,doctor_id integer,scheduled_date date,time_in time,time_out time,max_slot integer,appointment_minutes integer,closed_at timestamptz,paired_nurse_user_id bigint);
+            create temp table appointments(id bigint generated by default as identity primary key,facility_id integer,patient_user_id bigint,appointed_doctor_id integer,attended_doctor_id integer,
+                status appointment_status,appointment_date date,appointment_time time,duration_minutes integer default 30,reference_code text,patient_complaints text,notes text,confirmed_by_id bigint,
+                is_followup boolean,reschedule_reason text,cancel_reason text,cancelled_at timestamptz,created_at timestamptz default now(),updated_at timestamptz default now(),deleted_at timestamptz,consultation_started_at timestamptz,consultation_completed_at timestamptz,
+                consultation_timing_kind text,consultation_timing_reason text,consultation_timing_recorded_at timestamptz);
+            create temp table appointment_outcomes(appointment_id bigint,diagnosis text,prescription text);
+            create temp table care_referrals(appointment_id bigint,destination_appointment_id bigint,patient_user_id bigint,destination_facility_id integer,receiver_doctor_id integer,status text);
+            create temp table appointment_relocations(appointment_id bigint,replacement_appointment_id bigint,status text,decided_at timestamptz,id uuid default gen_random_uuid());
+            insert into facilities(id)values(1),(2);
+            insert into users(id)values(1),(2),(3),(4),(5);
+            insert into doctors(id,user_id)values(1,1),(2,2);
+            insert into doctor_facilities(doctor_id,facility_id)values(1,1),(2,1);
+            insert into staff_facilities(user_id,facility_id)values(4,1);
+            insert into roles values(1,'patient');insert into user_roles values(3,1,null),(5,1,null);
+        `);
+        await client.query(
+            readFileSync(
+                new URL(
+                    '../../src/database/migrations/20261113130000_walk_in_appointments/migration.sql',
+                    import.meta.url,
+                ),
+                'utf8',
+            ),
+        );
+        const arrivalMigration = readFileSync(
+            new URL('../../src/database/migrations/20261122090000_appointment_arrival/migration.sql', import.meta.url),
+            'utf8',
+        );
+        await client.query(arrivalMigration);
+        await client.query(arrivalMigration);
+        await client.query(
+            "insert into doctor_schedules values(1,1,1,$1,'09:00','12:00',6,30),(2,1,1,$1,'13:00','14:00',4,15)",
+            [date],
+        );
+        await client.query(
+            "insert into appointments(id,facility_id,patient_user_id,appointed_doctor_id,status,appointment_date,appointment_time,reference_code)values(1,1,3,1,'pending',$1,'09:00','FIXTURE')",
+            [date],
+        );
+        await client.query("select setval(pg_get_serial_sequence('pg_temp.appointments','id'),10)");
+    });
+    afterEach(async () => {
+        await client.query('rollback');
+    });
+    const edit = (time = '09:30') => ({ facilityId: 1, doctorId: 1, appointmentDate: date, appointmentTime: time });
+    const preparePatientBooking = () =>
+        client.query(`
+        alter table facilities add column name text;
+        alter table users add column person_id bigint;
+        alter table doctors add column specialization_id integer;
+        create temp table person(id bigint, first_name text, last_name text);
+        create temp table specializations(id integer, name text);
+    `);
+    test('repairing a stale appointment identity allows booking without reusing existing IDs', async () => {
+        await preparePatientBooking();
+        const resetIdentity = (id: number) =>
+            client.query("select setval(pg_get_serial_sequence('pg_temp.appointments','id'),$1,false)", [id]);
+        await resetIdentity(1);
+        await expect(call(Controller.createAppointment, patient, edit())).rejects.toMatchObject({
+            cause: { code: '23505', constraint: 'appointments_pkey' },
+        });
+        await resetIdentity(1);
+        const repair = readFileSync(
+            new URL(
+                '../../src/database/migrations/20261115150000_repair_appointment_identity/migration.sql',
+                import.meta.url,
+            ),
+            'utf8',
+        );
+        await client.query(repair);
+
+        expect(await call(Controller.createAppointment, patient, edit())).toMatchObject({ status: 201 });
+        expect((await client.query('select id from appointments order by id')).rows).toEqual([
+            { id: '1' },
+            { id: '2' },
+        ]);
+
+        await resetIdentity(20);
+        await client.query(repair);
+        expect(await call(Controller.createAppointment, patient, edit('10:00'))).toMatchObject({ status: 201 });
+        expect((await client.query('select max(id) as id from appointments')).rows).toEqual([{ id: '20' }]);
+    });
+    test('staff book walk-ins atomically for desk and online patients using available same-day slots', async () => {
+        await client.query(`
+            create schema walk_in_test_clock;
+            create function walk_in_test_clock.now() returns timestamptz language sql stable as
+                'select ((pg_catalog.now() at time zone ''Asia/Manila'')::date + time ''08:00'') at time zone ''Asia/Manila''';
+            set local search_path = pg_temp, walk_in_test_clock, pg_catalog, public;
+            alter table facilities add column name text default 'Fixture clinic';
+            alter table users add column person_id bigint,
+                add column password_hash text, add column session_version integer not null default 0, add column display_name text, add column profile_completed boolean,
+                add column created_at timestamptz, add column updated_at timestamptz, add column theme text,
+                add column avatar_url text, add column remember_token text, add column last_login_at timestamptz,
+                add column remember_token_expires_at timestamptz, add column remember_token_persistent boolean;
+            alter table user_roles add column created_at timestamptz, add column updated_at timestamptz,
+                add column id integer generated by default as identity;
+            create temp table person(id bigint generated by default as identity primary key, first_name text,
+                last_name text, date_of_birth text, country text, created_at timestamptz, updated_at timestamptz,
+                deleted_at timestamptz, middle_name text, gender text, nationality text, religion text, address text,
+                city_municipality text, province text, mobile_number text);
+            alter table doctors add column specialization_id integer;
+            create temp table specializations(id integer primary key, name text);
+            create temp table appointment_patient_vitals(id bigint primary key,appointment_id bigint,heart_rate integer,
+                blood_pressure text,blood_oxygen_level integer,temperature integer,weight real,blood_glucose text,
+                alergies text,updated_at timestamptz,created_at timestamptz);
+            insert into person(first_name,last_name,date_of_birth) values('Online','Fixture','1990-01-01');
+            insert into person(first_name,last_name,date_of_birth) values('Doctor','Fixture','1990-01-01');
+            update users set person_id=1,email_address='online@example.test' where id=5;
+            update users set person_id=2 where id=1;
+            insert into doctor_schedules values(3,1,1,(now() at time zone 'Asia/Manila')::date,'22:00','23:59',7,15);
+        `);
+        const staff = { userId: 4, role: 'staff' };
+        const body = {
+            facilityId: 1,
+            doctorId: 1,
+            appointmentDate: today,
+            appointmentTime: '22:00',
+            walkIn: true,
+            walkInPatient: { firstName: 'Desk', lastName: 'Fixture', dateOfBirth: '1991-02-03' },
+        };
+        expect(
+            (await call(Controller.createFacilityAppointment, staff, { ...body, appointmentDate: date })).status,
+        ).toBe(400);
+        expect((await call(Controller.createFacilityAppointment, staff, { ...body, facilityId: 2 })).status).toBe(403);
+        vi.mocked(createNotification).mockRejectedValueOnce(new Error('Fixture notification failure'));
+        await expect(call(Controller.createFacilityAppointment, staff, body)).rejects.toThrow(
+            'Fixture notification failure',
+        );
+        expect((await client.query("select id from person where first_name='Desk'")).rowCount).toBe(0);
+        const booked = await call(Controller.createFacilityAppointment, staff, body);
+        expect(booked.status).toBe(201);
+        expect(booked.result).toMatchObject({
+            data: { referenceCode: expect.stringMatching(/^[0-9A-F]{10}$/), facilityName: 'Fixture clinic' },
+        });
+        const [deskVisit] = (
+            await client.query(`select a.patient_user_id, a.status, a.walk_in_registered_by_id, u.is_active
+            from appointments a join users u on u.id=a.patient_user_id where a.walk_in_registered_by_id is not null`)
+        ).rows;
+        expect(deskVisit).toMatchObject({ status: 'pending', walk_in_registered_by_id: '4', is_active: false });
+        expect(
+            (await call(Controller.createFacilityAppointment, staff, { ...body, appointmentTime: '22:05' })).status,
+        ).toBe(422);
+        expect(
+            (await call(Controller.createFacilityAppointment, staff, { ...body, appointmentTime: '22:15' })).status,
+        ).toBe(409);
+        const online = { ...body, walkInPatient: { email: 'online@example.test', dateOfBirth: '1990-01-01' } };
+        expect((await call(Controller.createFacilityAppointment, staff, online)).status).toBe(409);
+        expect(
+            (
+                await call(Controller.createFacilityAppointment, staff, {
+                    ...online,
+                    appointmentTime: '22:15',
+                    walkInPatient: { ...online.walkInPatient, dateOfBirth: '1990-01-02' },
+                })
+            ).status,
+        ).toBe(422);
+        expect(
+            (await call(Controller.createFacilityAppointment, staff, { ...online, appointmentTime: '22:15' })).status,
+        ).toBe(201);
+        expect(
+            (await client.query("select patient_user_id from appointments where appointment_time='22:15'")).rows,
+        ).toEqual([{ patient_user_id: '5' }]);
+        expect(
+            (
+                await call(Controller.createFacilityAppointment, staff, {
+                    ...body,
+                    appointmentTime: '22:30',
+                    walkInPatient: undefined,
+                    patientUserId: Number(deskVisit.patient_user_id),
+                })
+            ).status,
+        ).toBe(201);
+        const [{ id: deskAppointmentId }] = (
+            await client.query("select id from appointments where appointment_time='22:00'")
+        ).rows;
+        const facility = { facilityId: '1' };
+        const nurse = { userId: 4, role: 'nurse' };
+        const doctor = { userId: 1, role: 'doctor' };
+        expect((await call(Controller.nursingAppointmentsToday, nurse, {}, '1', facility)).result).toMatchObject({
+            data: [],
+        });
+        expect((await call(Controller.confirmAppointment, staff, { facilityId: 1 }, deskAppointmentId)).status).toBe(
+            200,
+        );
+        expect((await call(Controller.nursingAppointmentsToday, nurse, {}, '1', facility)).result).toMatchObject({
+            data: [{ id: deskAppointmentId, patientName: 'Desk Fixture', status: 'confirmed' }],
+        });
+        expect((await call(Controller.doctorAppointmentsToday, doctor, {}, '1', facility)).result).toMatchObject({
+            data: {
+                rows: expect.arrayContaining([
+                    expect.objectContaining({ id: deskAppointmentId, status: 'confirmed', isWalkIn: true }),
+                ]),
+            },
+        });
+    });
+    test('only the attending doctor can write ongoing consultation vitals and corrections preserve the recorder', async () => {
+        await client.query(`
+            create temp table appointment_patient_vitals(id bigint generated by default as identity primary key,
+                appointment_id bigint unique,user_id bigint,heart_rate smallint,blood_pressure text,
+                blood_oxygen_level smallint,temperature smallint,weight real,blood_glucose text,alergies text,
+                created_at timestamp,updated_at timestamp);
+            update appointments set appointment_date=(now() at time zone 'Asia/Manila')::date,
+                attended_doctor_id=2,status='confirmed' where id=1;
+        `);
+        const attending = { userId: 2, role: 'doctor' };
+        const otherDoctor = { userId: 1, role: 'doctor' };
+        const nurse = { userId: 4, role: 'nurse' };
+        await client.query(
+            readFileSync(
+                new URL(
+                    '../../src/database/migrations/20261124090000_decimal_vitals_temperature/migration.sql',
+                    import.meta.url,
+                ),
+                'utf8',
+            ),
+        );
+        const body = { facilityId: 1, heartRate: '72', temperature: '36.7' };
+        expect(
+            (await call(Controller.saveAppointmentVitals, nurse, { ...body, temperature: 'not-a-number' })).status,
+        ).toBe(400);
+        expect((await call(Controller.saveAppointmentVitals, attending, body)).status).toBe(409);
+        expect((await call(Controller.saveAppointmentVitals, nurse, body)).status).toBe(200);
+        expect((await client.query('select temperature from appointment_patient_vitals')).rows[0].temperature).toBe(
+            36.7,
+        );
+
+        await client.query("update appointments set status='ongoing',appointment_date=appointment_date-1 where id=1");
+        expect((await call(Controller.saveAppointmentVitals, otherDoctor, body)).status).toBe(409);
+        expect((await call(Controller.saveAppointmentVitals, attending, { ...body, facilityId: 2 })).status).toBe(403);
+        const corrected = await call(Controller.saveAppointmentVitals, attending, {
+            ...body,
+            heartRate: '76',
+            temperature: '37.2',
+        });
+        expect(corrected.status).toBe(200);
+        expect(corrected.result).toMatchObject({ data: { heartRate: 76, temperature: 37.2, hasRecordedVitals: true } });
+        expect(
+            (await client.query('select user_id,heart_rate,temperature from appointment_patient_vitals')).rows,
+        ).toEqual([{ user_id: '4', heart_rate: 76, temperature: 37.2 }]);
+
+        await client.query("update appointments set status='completed' where id=1");
+        expect((await call(Controller.saveAppointmentVitals, attending, body)).status).toBe(409);
+    });
+    test('doctor queue shows intake readiness and only the attending doctor can read consultation vitals', async () => {
+        await client.query(`
+            alter table users add column person_id bigint;
+            alter table doctors add column specialization_id integer;
+            alter table appointment_outcomes add column id bigint, add column created_at timestamptz, add column updated_at timestamptz;
+            create temp table person(id bigint primary key,first_name text,last_name text);
+            create temp table specializations(id integer primary key,name text);
+            create temp table appointment_patient_vitals(id bigint,appointment_id bigint,heart_rate integer,
+                blood_pressure text,blood_oxygen_level integer,temperature integer,weight real,blood_glucose text,
+                alergies text,updated_at timestamptz,created_at timestamptz);
+            update users set person_id=id;
+            insert into person select id,'Test','Account' from users;
+            update appointments set attended_doctor_id=1,status='ongoing' where id=1;
+            insert into appointments(facility_id,patient_user_id,appointed_doctor_id,status,appointment_date,appointment_time,reference_code)
+                values(1,3,1,'confirmed',(now() at time zone 'Asia/Manila')::date,'10:00','UNRECORDED'),
+                      (1,5,1,'pending',(now() at time zone 'Asia/Manila')::date,'11:00','PENDING'),
+                      (1,5,1,'cancelled',(now() at time zone 'Asia/Manila')::date,'12:00','CANCELLED'),
+                      (1,5,1,'referred',(now() at time zone 'Asia/Manila')::date,'12:30','REFERRED'),
+                      (1,5,2,'confirmed',(now() at time zone 'Asia/Manila')::date,'13:00','COVERAGE'),
+                      (2,5,2,'confirmed',(now() at time zone 'Asia/Manila')::date,'13:00','OTHER-FACILITY');
+            insert into appointment_patient_vitals(id,appointment_id,heart_rate,blood_pressure,updated_at)
+                values(1,1,72,'120/80',now()-interval '1 hour'),(2,1,76,'122/82',now());
+        `);
+        const attending = { userId: 1, role: 'doctor' };
+        const query = { facilityId: '1' };
+        const queue = await call(Controller.doctorAppointmentsToday, attending, {}, '1', query);
+        expect(queue.result).toMatchObject({
+            data: {
+                rows: [
+                    { referenceCode: 'FIXTURE', hasRecordedVitals: true },
+                    { referenceCode: 'UNRECORDED', hasRecordedVitals: false },
+                    { referenceCode: 'PENDING', status: 'pending' },
+                    { referenceCode: 'CANCELLED', status: 'cancelled' },
+                    { referenceCode: 'REFERRED', status: 'referred' },
+                ],
+            },
+        });
+        const coverage = await call(Controller.doctorAppointmentsToday, attending, {}, '1', {
+            ...query,
+            scope: 'coverage',
+        });
+        expect(coverage.result).toEqual(queue.result);
+        const facilityQueue = await call(Controller.doctorAppointmentsToday, admin, {}, '1', query);
+        expect(facilityQueue.result).toMatchObject({
+            data: {
+                rows: [
+                    { referenceCode: 'UNRECORDED' },
+                    { referenceCode: 'COVERAGE' },
+                    { referenceCode: 'PENDING' },
+                    { referenceCode: 'CANCELLED' },
+                    { referenceCode: 'REFERRED' },
+                ],
+            },
+        });
+        expect((await call(Controller.doctorAppointmentsToday, admin, {}, '1', { facilityId: '2' })).status).toBe(403);
+        const register = await call(Controller.listTodaysAppointments, admin, {}, '1', query);
+        expect(register.result).toMatchObject({
+            data: {
+                total: 5,
+                rows: expect.arrayContaining([
+                    expect.objectContaining({ referenceCode: 'PENDING', status: 'pending' }),
+                    expect.objectContaining({ referenceCode: 'CANCELLED', status: 'cancelled' }),
+                    expect.objectContaining({ referenceCode: 'REFERRED', status: 'referred' }),
+                ]),
+            },
+        });
+        await client.query("update appointments set is_followup=true where reference_code='PENDING'");
+        const followups = await call(Controller.listTodaysAppointments, admin, {}, '1', { ...query, followup: 'yes' });
+        expect(followups.result).toMatchObject({ data: { total: 1, rows: [{ referenceCode: 'PENDING' }] } });
+        const consultation = await call(Controller.doctorConsultation, attending, {}, '1', query);
+        expect(consultation.result).toMatchObject({
+            data: { current: { hasRecordedVitals: true, heartRate: 76, bloodPressure: '122/82' } },
+        });
+        const other = await call(Controller.doctorConsultation, { userId: 2, role: 'doctor' }, {}, '1', query);
+        expect(other.status).toBe(404);
+    });
+    test('doctor dashboard shows attended coverage and counts actionable decisions beyond recent history', async () => {
+        await client.query(
+            'create temp table appointment_patient_vitals(appointment_id bigint,updated_at timestamptz,created_at timestamptz)',
+        );
+        await client.query(`
+            alter table users add column person_id bigint;
+            alter table doctors add column specialization_id integer;
+            create temp table person(id bigint primary key, first_name text, last_name text, gender text, date_of_birth date);
+            create temp table specializations(id integer primary key, name text);
+            update users set person_id=id;
+            insert into person select id,'Test','Account',null,null from users;
+            alter table care_referrals add column doctor_accepted_at timestamptz;
+            alter table appointment_relocations add column doctor_id integer, add column facility_id integer,
+                add column doctor_accepted_at timestamptz;
+            update appointments set status='ongoing', attended_doctor_id=2,
+                appointment_date=(now() at time zone 'Asia/Manila')::date - 1 where id=1;
+            insert into care_referrals(appointment_id, destination_facility_id, receiver_doctor_id, status, doctor_accepted_at)
+                values(2,1,2,'pending',null), (3,1,2,'pending',now()), (4,2,2,'pending',null), (5,1,1,'pending',null);
+            insert into care_referrals(destination_facility_id, receiver_doctor_id, status)
+                select 1,2,'accepted' from generate_series(1,110);
+            insert into appointment_relocations(appointment_id,doctor_id,facility_id,status,doctor_accepted_at)
+                values(2,2,1,'pending',null), (10,2,1,'pending',null), (11,2,1,'pending',now()),
+                      (12,2,2,'pending',null), (13,1,1,'pending',null);
+            insert into appointment_relocations(doctor_id,facility_id,status)
+                select 2,1,'accepted' from generate_series(1,110);
+        `);
+        const covering = await call(Controller.roleOverview, { userId: 2, role: 'doctor' }, {}, '1', {
+            facilityId: '1',
+        });
+        expect(covering.status).toBe(200);
+        expect(covering.result).toMatchObject({
+            data: {
+                appointments: [{ id: '1', status: 'ongoing' }],
+                pendingDecisions: { referrals: 1, changes: 1 },
+            },
+        });
+        const assigned = await call(Controller.roleOverview, { userId: 1, role: 'doctor' }, {}, '1', {
+            facilityId: '1',
+        });
+        expect(assigned.result).toMatchObject({ data: { appointments: [] } });
+        const unauthorized = await call(Controller.roleOverview, { userId: 2, role: 'doctor' }, {}, '1', {
+            facilityId: '2',
+        });
+        expect(unauthorized.status).toBe(403);
+    });
+    test('the responsible doctor can record a timing reason without moving the visit', async () => {
+        await client.query(
+            "update appointments set status='confirmed',appointment_date=(now() at time zone 'Asia/Manila')::date where id=1",
+        );
+        const doctor = { userId: 1, role: 'doctor' };
+        const otherDoctor = { userId: 2, role: 'doctor' };
+        const record = (actor: Actor, kind: string, reason = 'Patient delayed') =>
+            call(Controller.recordConsultationTimingReason, actor, { facilityId: 1, kind, reason });
+        expect((await record(otherDoctor, 'delayed')).status).toBe(409);
+        expect((await record(doctor, 'extended')).status).toBe(409);
+        expect((await record(doctor, 'unknown')).status).toBe(400);
+        expect((await record(doctor, 'delayed', ' ')).status).toBe(400);
+        expect((await record(doctor, 'delayed')).status).toBe(200);
+        const saved = (await client.query('select * from appointments where id=1')).rows[0];
+        expect(saved).toMatchObject({
+            status: 'confirmed',
+            appointment_time: '09:00:00',
+            consultation_timing_kind: 'delayed',
+        });
+        expect(saved.consultation_timing_reason).toMatch(/^mqenc:/);
+        await client.query("update appointments set status='ongoing',attended_doctor_id=1 where id=1");
+        expect((await record(doctor, 'unattended')).status).toBe(409);
+        expect((await record(doctor, 'extended', 'More time needed for assessment')).status).toBe(200);
+        expect(
+            (
+                await client.query(
+                    'select status, duration_minutes, consultation_timing_kind from appointments where id=1',
+                )
+            ).rows[0],
+        ).toMatchObject({ status: 'ongoing', duration_minutes: 30, consultation_timing_kind: 'extended' });
+    });
+    test('delay notifications reach only the booked patient and leave the confirmed visit in place', async () => {
+        const notify = vi.mocked(createNotification);
+        notify.mockClear();
+        const send = (body: Record<string, unknown>) =>
+            call(Controller.notifyAppointmentDelay, admin, { facilityId: 1, ...body });
+        expect((await send({ estimatedMinutes: 1.5 })).status).toBe(400);
+        expect((await send({ facilityId: 2 })).status).toBe(403);
+        await client.query(
+            "update appointments set appointment_date=(now() at time zone 'Asia/Manila')::date where id=1",
+        );
+        expect((await send({})).status).toBe(409);
+        expect(notify).not.toHaveBeenCalled();
+        await client.query("update appointments set status='confirmed' where id=1");
+        expect((await send({ estimatedMinutes: 15 })).status).toBe(200);
+        expect(notify).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+                scope: 'user',
+                recipientUserId: 3,
+                type: 'appointment.delayed',
+                resourceId: '1',
+                body: expect.stringContaining('15 minutes'),
+            }),
+            expect.anything(),
+        );
+        expect((await send({})).status).toBe(200);
+        expect(notify.mock.lastCall?.[0].body).not.toContain('estimated');
+        expect(
+            (await client.query('select status, appointment_time from appointments where id=1')).rows[0],
+        ).toMatchObject({ status: 'confirmed', appointment_time: '09:00:00' });
+    });
+    test('a failed booking notification rolls back the reservation', async () => {
+        await preparePatientBooking();
+        vi.mocked(createNotification).mockRejectedValueOnce(new Error('Synthetic notification failure'));
+        await expect(call(Controller.createAppointment, patient, edit())).rejects.toThrow(
+            'Synthetic notification failure',
+        );
+        expect(
+            (await client.query("select count(*)::int as count from appointments where appointment_time='09:30'"))
+                .rows[0].count,
+        ).toBe(0);
+        expect((await call(Controller.createAppointment, patient, edit())).status).toBe(201);
+    });
+    test('confirmation sends the booked patient a private notice and rolls back if the notice fails', async () => {
+        const notify = vi.mocked(createNotification);
+        notify.mockClear();
+        notify.mockRejectedValueOnce(new Error('Synthetic notification failure'));
+        const confirm = () => call(Controller.confirmAppointment, admin, { facilityId: 1 });
+        await expect(confirm()).rejects.toThrow('Synthetic notification failure');
+        expect((await client.query('select status from appointments where id=1')).rows[0].status).toBe('pending');
+        expect((await confirm()).status).toBe(200);
+        expect(notify).toHaveBeenCalledWith(
+            expect.objectContaining({
+                scope: 'user',
+                recipientUserId: 3,
+                type: 'appointment.confirmed',
+                invalidates: ['patient.appointments'],
+            }),
+            expect.anything(),
+        );
+        expect((await confirm()).status).toBe(409);
+        expect(notify.mock.calls.filter(([input]) => input.recipientUserId === 3)).toHaveLength(2);
+    });
+    test('upcoming appointment summary returns four visits per status in chronological order for the patient', async () => {
+        await client.query("alter table facilities add column name text; update facilities set name='Fixture Clinic'");
+        await client.query(
+            `insert into appointments(facility_id,patient_user_id,appointed_doctor_id,status,appointment_date,appointment_time,reference_code)
+             values(1,3,1,'confirmed',$1,'10:00','NEXT'),(1,3,1,'confirmed',$1,'11:00','LATER'),
+                   (1,5,1,'confirmed',$1,'08:00','OTHER'),(1,3,1,'confirmed','2020-01-01','09:00','PAST'),
+                   (1,3,1,'confirmed',$1,'12:00','THIRD'),(1,3,1,'confirmed',$1,'13:00','FOURTH'),
+                   (1,3,1,'confirmed',$1,'14:00','FIFTH'),(1,3,1,'pending',$1,'10:00','WAIT2'),
+                   (1,3,1,'pending',$1,'11:00','WAIT3'),(1,3,1,'pending',$1,'12:00','WAIT4'),
+                   (1,3,1,'pending',$1,'13:00','WAIT5')`,
+            [date],
+        );
+        const response = await call(Controller.myAppointments, patient, {}, '1', { view: 'upcoming' });
+        expect(response.status).toBe(200);
+        expect(response.result).toMatchObject({
+            data: expect.arrayContaining([
+                expect.objectContaining({
+                    status: 'pending',
+                    referenceCode: 'FIXTURE',
+                    appointmentDate: date,
+                    appointmentTime: '09:00:00',
+                    facilityName: 'Fixture Clinic',
+                }),
+                expect.objectContaining({
+                    status: 'confirmed',
+                    referenceCode: 'NEXT',
+                    appointmentDate: date,
+                    appointmentTime: '10:00:00',
+                    facilityName: 'Fixture Clinic',
+                }),
+            ]),
+        });
+        const { data } = response.result as { data: { status: string; referenceCode: string }[] };
+        expect(data.filter((row) => row.status === 'confirmed').map((row) => row.referenceCode)).toEqual([
+            'NEXT',
+            'LATER',
+            'THIRD',
+            'FOURTH',
+        ]);
+        expect(data.filter((row) => row.status === 'pending').map((row) => row.referenceCode)).toEqual([
+            'FIXTURE',
+            'WAIT2',
+            'WAIT3',
+            'WAIT4',
+        ]);
+    });
+    test('previously visited facilities return up to five distinct bookable facilities from the patient’s completed visits', async () => {
+        await client.query(`
+            alter table facilities add column name text, add column facility_type_id integer,
+                add column city_municipality text, add column address text;
+            alter table doctors add column specialization_id integer;
+            create temp table facility_types(id integer primary key,name text);
+            create temp table specializations(id integer primary key,is_active boolean);
+            insert into facility_types values(1,'Clinic');
+            insert into specializations values(1,true);
+            update doctors set specialization_id=1;
+            insert into facilities(id) select generate_series(3,10);
+            update facilities set name='Clinic ' || id,facility_type_id=1;
+            update facilities set is_active=false where id=9;
+            insert into doctor_facilities(doctor_id,facility_id) select 1,generate_series(2,9);
+            insert into appointments(facility_id,patient_user_id,status,appointment_date)
+                select n,3,'completed',date '2025-01-01'+n from generate_series(1,6) n;
+            insert into appointments(facility_id,patient_user_id,status,appointment_date,deleted_at) values
+                (3,3,'completed','2025-02-01',null),
+                (7,5,'completed','2025-03-01',null),
+                (7,3,'cancelled','2025-03-01',null),
+                (8,3,'completed','2025-03-01',now()),
+                (9,3,'completed','2025-03-01',null),
+                (10,3,'completed','2025-03-01',null);
+        `);
+
+        const result = await call(Controller.listPreviouslyVisitedFacilities, patient, {});
+        expect(result.status).toBe(200);
+        expect(result.result).toMatchObject({ data: [3, 6, 5, 4, 2].map((id) => ({ id, name: `Clinic ${id}` })) });
+        const other = await call(Controller.listPreviouslyVisitedFacilities, { userId: 5, role: 'patient' }, {});
+        expect(other.result).toMatchObject({ data: [{ id: 7, name: 'Clinic 7' }] });
+    });
+    test('patient pending edits accept a calculated time inside the duty block', async () => {
+        expect((await call(Controller.updateMyAppointment, patient, edit())).status).toBe(200);
+        expect(
+            (await client.query('select appointment_time::text as time from appointments where id=1')).rows[0].time,
+        ).toBe('09:30:00');
+    });
+    test('staff booking accepts an interior calculated slot', async () => {
+        expect((await call(Controller.createFacilityAppointment, admin, { ...edit(), patientUserId: 3 })).status).toBe(
+            201,
+        );
+        expect(
+            (await client.query("select count(*)::int as n from appointments where appointment_time='09:30'")).rows[0]
+                .n,
+        ).toBe(1);
+    });
+    test('admin pending edits reject reserved times without changing the source', async () => {
+        await client.query(
+            "insert into appointments(id,facility_id,patient_user_id,appointed_doctor_id,status,appointment_date,appointment_time)values(2,1,5,1,'pending',$1,'09:30')",
+            [date],
+        );
+        expect((await call(Controller.updateFacilityAppointment, admin, edit())).status).toBe(409);
+        expect(
+            (await client.query('select appointment_time::text as time from appointments where id=1')).rows[0].time,
+        ).toBe('09:00:00');
+    });
+    test('admin pending edits require a real duty time and calendar date', async () => {
+        expect((await call(Controller.updateFacilityAppointment, admin, edit('12:30'))).status).toBe(422);
+        expect(
+            (await call(Controller.updateFacilityAppointment, admin, { ...edit(), appointmentDate: '2026-02-30' }))
+                .status,
+        ).toBe(400);
+    });
+    test('BE-03: a facility reschedule notifies the patient; a failed notice rolls the move back', async () => {
+        const notify = vi.mocked(createNotification);
+        notify.mockClear();
+        notify.mockRejectedValueOnce(new Error('Synthetic reschedule notice failure'));
+        await expect(call(Controller.updateFacilityAppointment, admin, edit('13:15'))).rejects.toThrow(
+            'Synthetic reschedule notice failure',
+        );
+        expect(
+            (await client.query('select appointment_time::text as time from appointments where id=1')).rows[0].time,
+        ).toBe('09:00:00');
+        notify.mockClear();
+        expect((await call(Controller.updateFacilityAppointment, admin, edit('13:15'))).status).toBe(200);
+        expect(notify.mock.calls.map((args) => [args[0].scope, args[0].recipientUserId, args[0].type])).toEqual([
+            ['user', 3, 'appointment.updated'],
+        ]);
+    });
+    test('BE-03: a patient cancellation notifies the facility, not the patient, and closes linked handoffs', async () => {
+        await client.query(`alter table care_referrals add column id uuid default gen_random_uuid();
+            create temp table care_referral_events(referral_id uuid,actor_user_id bigint,action text,created_at timestamptz default now());
+            insert into care_referrals(appointment_id,status,receiver_doctor_id,destination_facility_id) values(1,'pending',1,1);
+            insert into appointment_relocations(appointment_id,status) values(1,'pending');`);
+        const notify = vi.mocked(createNotification);
+        notify.mockClear();
+        expect((await call(Controller.cancelMyAppointment, { userId: 5, role: 'patient' }, {})).status).toBe(409);
+        expect((await client.query('select status from appointments where id=1')).rows[0].status).toBe('pending');
+        expect((await call(Controller.cancelMyAppointment, { userId: 3, role: 'patient' }, {})).status).toBe(200);
+        const recipients = notify.mock.calls.map((args) => args[0]);
+        expect(recipients.some((notice) => notice.scope === 'facility' && notice.facilityId === 1)).toBe(true);
+        expect(recipients.some((notice) => notice.recipientUserId === 3)).toBe(false);
+        expect((await client.query('select status from care_referrals')).rows[0].status).toBe('cancelled');
+        expect((await client.query('select status from appointment_relocations')).rows[0].status).toBe('cancelled');
+        expect((await call(Controller.cancelMyAppointment, { userId: 3, role: 'patient' }, {})).status).toBe(409);
+    });
+    test('admin pending edits update planned duration when changing duty blocks', async () => {
+        expect((await call(Controller.updateFacilityAppointment, admin, edit('13:15'))).status).toBe(200);
+        expect(
+            (await client.query('select duration_minutes from appointments where id=1')).rows[0].duration_minutes,
+        ).toBe(15);
+    });
+    test('doctor overlap and patient overlap apply across facility boundaries', async () => {
+        await client.query(
+            "insert into appointments(id,facility_id,patient_user_id,appointed_doctor_id,status,appointment_date,appointment_time)values(2,2,3,2,'confirmed',$1,'09:30')",
+            [date],
+        );
+        expect((await call(Controller.updateFacilityAppointment, admin, edit())).status).toBe(409);
+        expect((await call(Controller.updateFacilityAppointment, admin, { ...edit(), facilityId: 2 })).status).toBe(
+            403,
+        );
+    });
+    test.each(['referral', 'relocation', 'destination'])(
+        'another doctor cannot start a protected %s visit',
+        async (kind) => {
+            await client.query("update appointments set status='confirmed',appointment_date=$1 where id=1", [today]);
+            if (kind === 'referral')
+                await client.query("insert into care_referrals(appointment_id,status)values(1,'accepted')");
+            if (kind === 'relocation')
+                await client.query(
+                    "insert into care_referrals(appointment_id,status)values(10,'accepted');insert into appointment_relocations values(10,1,'accepted',now())",
+                );
+            if (kind === 'destination')
+                await client.query(
+                    "insert into care_referrals(appointment_id,destination_appointment_id,status)values(10,1,'accepted')",
+                );
+            expect(
+                (
+                    await call(
+                        Controller.queueInDoctorAppointment,
+                        { userId: 2, role: 'doctor' },
+                        { facilityId: 1, coverage: true },
+                    )
+                ).status,
+            ).toBe(409);
+            const row = (await client.query('select status,attended_doctor_id from appointments where id=1')).rows[0];
+            expect(row).toMatchObject({ status: 'confirmed', attended_doctor_id: null });
+            expect(
+                (await call(Controller.queueInDoctorAppointment, { userId: 1, role: 'doctor' }, { facilityId: 1 }))
+                    .status,
+            ).toBe(200);
+        },
+    );
+    test('a legacy coverage flag cannot start a colleague’s confirmed appointment', async () => {
+        await client.query("update appointments set status='confirmed',appointment_date=$1 where id=1", [today]);
+        const coveringDoctor = { userId: 2, role: 'doctor' };
+        expect((await call(Controller.queueInDoctorAppointment, coveringDoctor, { facilityId: 1 })).status).toBe(409);
+        expect(
+            (await call(Controller.queueInDoctorAppointment, coveringDoctor, { facilityId: 1, coverage: true })).status,
+        ).toBe(409);
+        expect(
+            (await client.query('select status, attended_doctor_id from appointments where id=1')).rows[0],
+        ).toMatchObject({ status: 'confirmed', attended_doctor_id: null });
+        expect(
+            (await call(Controller.queueInDoctorAppointment, { userId: 1, role: 'doctor' }, { facilityId: 1 })).status,
+        ).toBe(200);
+    });
+    test('BE-02: doctor start and completion notify the patient and emit a live event in the same transaction', async () => {
+        await client.query("update appointments set status='confirmed',appointment_date=$1 where id=1", [today]);
+        const doctor = { userId: 1, role: 'doctor' };
+        const notify = vi.mocked(createNotification);
+        const live = vi.mocked(recordRealtimeEvent);
+        notify.mockClear();
+        live.mockClear();
+        notify.mockRejectedValueOnce(new Error('Synthetic start notice failure'));
+        await expect(call(Controller.queueInDoctorAppointment, doctor, { facilityId: 1 })).rejects.toThrow(
+            'Synthetic start notice failure',
+        );
+        expect((await client.query('select status from appointments where id=1')).rows[0].status).toBe('confirmed');
+        notify.mockClear();
+        live.mockClear();
+        expect((await call(Controller.queueInDoctorAppointment, doctor, { facilityId: 1 })).status).toBe(200);
+        expect(notify.mock.calls.map((args) => [args[0].recipientUserId, args[0].type])).toEqual([
+            [3, 'appointment.started'],
+        ]);
+        expect(live.mock.calls.map((args) => args[1].type)).toEqual(['appointment.started']);
+        expect((await call(Controller.completeDoctorAppointment, doctor, { facilityId: 1 })).status).toBe(409);
+        await client.query("insert into appointment_outcomes(appointment_id,diagnosis,prescription) values(1,'x','y')");
+        notify.mockClear();
+        notify.mockRejectedValueOnce(new Error('Synthetic outcome notice failure'));
+        await expect(call(Controller.completeDoctorAppointment, doctor, { facilityId: 1 })).rejects.toThrow(
+            'Synthetic outcome notice failure',
+        );
+        expect((await client.query('select status from appointments where id=1')).rows[0].status).toBe('ongoing');
+        notify.mockClear();
+        live.mockClear();
+        expect((await call(Controller.completeDoctorAppointment, doctor, { facilityId: 1 })).status).toBe(200);
+        const [[notice]] = notify.mock.calls;
+        expect(notice).toMatchObject({ recipientUserId: 3, type: 'appointment.completed', resourceId: '1' });
+        expect(JSON.stringify(notice)).not.toMatch(/Fixture|FIXTURE|x'|diagnosis/);
+        expect(live.mock.calls.map((args) => args[1].type)).toEqual(['appointment.completed']);
+        expect((await call(Controller.completeDoctorAppointment, doctor, { facilityId: 1 })).status).toBe(409);
+    });
+    test('arrival is scoped, same-day and idempotent without changing confirmation', async () => {
+        await client.query(
+            "update appointments set status='confirmed', appointment_date=(now() at time zone 'Asia/Manila')::date where id=1",
+        );
+        expect((await call(Controller.recordArrival, admin, { facilityId: 2 })).status).toBe(403);
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(200);
+        const first = (await client.query('select arrived_at, arrived_by_id, status from appointments where id=1'))
+            .rows[0];
+        expect(first.arrived_by_id).toBe('4');
+        expect(first.status).toBe('confirmed');
+        expect(first.arrived_at).toBeInstanceOf(Date);
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(200);
+        expect((await client.query('select arrived_at from appointments where id=1')).rows[0].arrived_at).toEqual(
+            first.arrived_at,
+        );
+        await client.query("update appointments set status='completed' where id=1");
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(409);
+    });
+    test('arrival rejects future, pending, inactive and deleted visits', async () => {
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(409);
+        await client.query("update appointments set status='confirmed' where id=1");
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(409);
+        await client.query(
+            "update appointments set appointment_date=(now() at time zone 'Asia/Manila')::date, deleted_at=now() where id=1",
+        );
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(409);
+        await client.query(
+            'update appointments set deleted_at=null where id=1; update facilities set is_active=false where id=1',
+        );
+        expect((await call(Controller.recordArrival, admin, { facilityId: 1 })).status).toBe(409);
+        expect((await client.query('select arrived_at from appointments where id=1')).rows[0].arrived_at).toBeNull();
+    });
+    test('arrival rolls back if its queue update cannot be recorded', async () => {
+        await client.query(
+            "update appointments set status='confirmed',appointment_date=(now() at time zone 'Asia/Manila')::date where id=1",
+        );
+        vi.mocked(recordRealtimeEvent).mockRejectedValueOnce(new Error('outbox unavailable'));
+        await expect(call(Controller.recordArrival, admin, { facilityId: 1 })).rejects.toThrow('outbox unavailable');
+        expect((await client.query('select arrived_at from appointments where id=1')).rows[0].arrived_at).toBeNull();
+    });
+    test('dashboard readiness requires arrival and intake at the selected facility today', async () => {
+        await client.query(`alter table users add column person_id bigint;
+            create temp table person(id bigint, gender text, date_of_birth date);
+            create temp table appointment_patient_vitals(appointment_id bigint,updated_at timestamptz,created_at timestamptz);
+            update users set person_id=id;
+            insert into person select id, null, null from users;
+            update appointments set status='confirmed',appointment_date=(now() at time zone 'Asia/Manila')::date where id=1;`);
+        expect((await facilityDashboardMetrics(1)).rows[0]).toMatchObject({ awaitingIntake: 0, readyForDoctor: 0 });
+        await client.query('update appointments set arrived_at=now() where id=1');
+        expect((await facilityDashboardMetrics(1)).rows[0]).toMatchObject({ awaitingIntake: 1, readyForDoctor: 0 });
+        await client.query('insert into appointment_patient_vitals values(1)');
+        expect((await facilityDashboardMetrics(1)).rows[0]).toMatchObject({ awaitingIntake: 0, readyForDoctor: 1 });
+        expect((await facilityDashboardMetrics(2)).rows[0]).toMatchObject({ awaitingIntake: 0, readyForDoctor: 0 });
+    });
+});

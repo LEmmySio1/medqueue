@@ -1,0 +1,13 @@
+packages:
+  - 'packages/*'
+  - 'packages/**/*'
+  - 'apps/*'
+  - 'apps/**/*'
+allowBuilds:
+  '@parcel/watcher': true
+  '@scarf/scarf': true
+  bcrypt: true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
+  puppeteer: false

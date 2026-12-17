@@ -1,0 +1,27 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # CSP_HEADER_NAME is report-only during rollout and becomes Content-Security-Policy after review.
+    add_header ${CSP_HEADER_NAME} "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' ${CSP_API_ORIGIN}; report-uri ${CSP_REPORT_URI}; worker-src 'self'; manifest-src 'self'; frame-src 'self'; ${CSP_UPGRADE_INSECURE_REQUESTS}" always;
+
+    # Local Compose uses a report-only CSP and discards reports rather than
+    # sending browser metadata to an external endpoint.
+    location = /csp-report {
+        return 204;
+    }
+
+    # This isolated document hosts the email editor. Email HTML requires inline CSS,
+    # while all portal pages remain on the stricter server-level policy above.
+    location = /email-editor.html {
+        add_header ${CSP_HEADER_NAME} "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' ${CSP_API_ORIGIN}; report-uri ${CSP_REPORT_URI}; worker-src 'self'; manifest-src 'self'; frame-src 'self'; ${CSP_UPGRADE_INSECURE_REQUESTS}" always;
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

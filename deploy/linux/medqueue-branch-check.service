@@ -1,0 +1,17 @@
+[Unit]
+Description=Check and deploy MedQueue develop commits
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=naviciroel
+Group=naviciroel
+Environment=HOME=/home/naviciroel
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /usr/local/libexec/medqueue-check-branch.py --repo /home/naviciroel/medqueue-repo --branch develop --deploy-command /usr/local/libexec/medqueue-deploy.py
+TimeoutStartSec=45min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

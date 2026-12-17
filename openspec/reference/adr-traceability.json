@@ -1,0 +1,2349 @@
+{
+    "reviewed": "2026-10-28",
+    "sourceDirectory": "docs/adr",
+    "sourceCount": 150,
+    "sourceIdentity": "full filename",
+    "hashAlgorithm": "SHA-256",
+    "decisions": [
+        {
+            "file": "docs/adr/0003-web-dashboard-and-facility-scoping.md",
+            "title": "ADR 0003: Add a facility-scoped web dashboard and portal API",
+            "sha256": "52c8cf745b051fab07a64675032693aff9866288b5e9c51717bb0f6e1d51c5ca",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Accessible shell navigation and facility snapshots",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-accessible-shell-navigation-and-facility-snapshots"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0004-required-change-documentation.md",
+            "title": "ADR 0004: Make README, contributor guidance, and ADRs part of every approved change",
+            "sha256": "1942a1a56ef0a5c15f669869f9cacb705a5bc23d16b02c36d435f271ef0aa6cd",
+            "disposition": "Reconciled",
+            "note": "ADR 0031 and current contributor instructions refine documentation scope; do not blindly copy the earlier edit-every-document rule.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Focused change documentation",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-focused-change-documentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0005-facility-member-administration.md",
+            "title": "ADR 0005: Scope member administration to an active facility",
+            "sha256": "5f52f315b75c31f0bc05596217e351f9ad2adc26c6448ecb2148f164303bd187",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Atomic member provisioning and assignment-only removal",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-atomic-member-provisioning-and-assignment-only-removal"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0006-facility-operational-views.md",
+            "title": "ADR 0006: Use facility-scoped operational views and schedule board management",
+            "sha256": "3794c1bc54c5d0d37b556cf47a30b734a8dc5636a1f72e669ec78d60b3ea4a75",
+            "disposition": "Reconciled",
+            "note": "Directory scope/role and dashboard details evolved in ADRs 0021, 0034, and current route policies; retain assignment checks.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Reconciled directory scope",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-reconciled-directory-scope"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0007-development-directory-seeding.md",
+            "title": "ADR 0007: Seed a local development healthcare directory transactionally",
+            "sha256": "b83f43e1e6f568ab9e2cabef4a5bac5bb58af7ba071f86fe4ae33c08bb4e8597",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Synthetic directory and bounded history",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-synthetic-directory-and-bounded-history"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0008-philippine-administrative-directory-seeding.md",
+            "title": "ADR 0008: Seed the Philippine administrative directory in foreign-key order",
+            "sha256": "42c23d21d1eb87856731daa1c7ad0a286573b90a987fee33786295a652139755",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Canonical Philippine locality",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-canonical-philippine-locality"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0009-client-side-logout-disposal.md",
+            "title": "ADR 0009: Always dispose dashboard session state on logout",
+            "sha256": "c9b515ff0208519fde20ed7a4a8080f5ec3781168dc36f9ae01495fe0042fafb",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Local session disposal and validated return paths",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-local-session-disposal-and-validated-return-paths"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0010-dashboard-facility-header-context.md",
+            "title": "ADR 0010: Show stable facility context in the dashboard sidebar by role",
+            "sha256": "ec73e79dea10882705175a38eecde8aa4d75de97811a6a756af907c64c4cf1cb",
+            "disposition": "Partly superseded",
+            "note": "Root facility context is superseded by ADR 0042; authorized facility snapshots still apply within operational shells.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Accessible shell navigation and facility snapshots",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-accessible-shell-navigation-and-facility-snapshots"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0011-doctor-facility-patient-directory-access.md",
+            "title": "ADR 0011: Allow privileged roles to manage the global patient directory",
+            "sha256": "d2d6a15e1b3446a8760cf6a366e241d6ac0bf58cd33dafe3fde7bc33f16c4c32",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Reconciled directory scope",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-reconciled-directory-scope"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0012-appointment-detail-routes.md",
+            "title": "0012: Route-based appointment details",
+            "sha256": "094d560be31676e9338f6c97baab8dd933b5a6d89814aca13df9b39f0c14a775",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Route-owned records and schedule handoff",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-route-owned-records-and-schedule-handoff"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0012-dashboard-directory-search-pagination.md",
+            "title": "ADR 0012: Paginate and search dashboard directory listings in the API",
+            "sha256": "1d707eeaa5c8c5d9404559c9aac3e1e9d89d04c1830f71d1902b4abbd8937fa4",
+            "disposition": "Partly superseded",
+            "note": "ADR 0021 adds the facility-scoped patient directory; do not keep global-only patient wording for that endpoint.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Reconciled directory scope",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-reconciled-directory-scope"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0013-dashboard-directory-authorization.md",
+            "title": "ADR 0013: Authorize dashboard directories by scope and role",
+            "sha256": "549baf091c580109117dcde83d85373c451e29e67daa957bb57df0cda28aeeaf",
+            "disposition": "Reconciled",
+            "note": "Read with ADR 0021 and the current role matrix; global root and facility patient directories are separate contracts.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Reconciled directory scope",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-reconciled-directory-scope"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0014-facility-bulk-assignment-removal.md",
+            "title": "ADR 0014: Remove facility assignments in bulk without deleting accounts",
+            "sha256": "cdce669c1afbc1b245f2d08ad1903a8e252f90dc2bf6334796c6d269f6266cb0",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Atomic member provisioning and assignment-only removal",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-atomic-member-provisioning-and-assignment-only-removal"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0015-member-role-provisioning.md",
+            "title": "ADR 0015: Reuse accounts and cap active roles during member provisioning",
+            "sha256": "b12c979e3371e2229e44b1b5e75befb24fffd22a11a23bfab4f7fd63c4226f47",
+            "disposition": "Superseded",
+            "note": "Explicitly superseded by ADR 0017; use ADR 0018 for the database uniqueness boundary.",
+            "targets": [
+                {
+                    "capability": "authorization",
+                    "requirement": "Single active role enforced in storage",
+                    "spec": "openspec/specs/authorization/spec.md",
+                    "anchor": "requirement-single-active-role-enforced-in-storage"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0016-dashboard-session-and-feedback.md",
+            "title": "ADR 0016: Preserve the dashboard route through session expiry",
+            "sha256": "2a1c7e62b21ec7fc29df687dbb9749f699b67ebeb6f9f9f3100b6936159c0ce7",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Local session disposal and validated return paths",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-local-session-disposal-and-validated-return-paths"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0017-single-role-account-provisioning.md",
+            "title": "ADR 0017: Enforce one active role per account",
+            "sha256": "3a3ded3741a56513a882ea441bb5081461f5c38ad023fb4590d79e6df36978de",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "authorization",
+                    "requirement": "Single active role enforced in storage",
+                    "spec": "openspec/specs/authorization/spec.md",
+                    "anchor": "requirement-single-active-role-enforced-in-storage"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0018-database-enforced-single-active-user-role.md",
+            "title": "ADR 0018: Enforce one active role per account in PostgreSQL",
+            "sha256": "6cd3064630cb6e0426cae50bfa7acfb901ed9d5da75598b563f2908ef75aa7d5",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "authorization",
+                    "requirement": "Single active role enforced in storage",
+                    "spec": "openspec/specs/authorization/spec.md",
+                    "anchor": "requirement-single-active-role-enforced-in-storage"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0019-member-management-controls.md",
+            "title": "ADR 0019: Restrict and paginate member management controls",
+            "sha256": "a050463e100170fa0b6ffffcbd0aa06825873e77c40364a5d2d91e31893d2760",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Atomic member provisioning and assignment-only removal",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-atomic-member-provisioning-and-assignment-only-removal"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0020-dashboard-ui-feedback-and-confirmation.md",
+            "title": "ADR 0020: Standardize Dashboard Confirmation And Feedback UI",
+            "sha256": "53d0f5973ca38ded4dbf847faad13cb0025596749bfb81b6d2afb2a9f7f850f3",
+            "disposition": "Partly superseded",
+            "note": "ADR 0055 and current Modal.tsx govern generic backdrop/submit-close behavior; destructive confirmation still requires consent.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Shared modal and confirmation contract",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-shared-modal-and-confirmation-contract"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0021-facility-patient-directory-and-operations-dashboard.md",
+            "title": "ADR 0021: Scope Patient Directory And Operational Dashboard To A Facility",
+            "sha256": "4ff240e2f31ebfeafef698ae6d041f4861002e20369898def0bcf197e2840239",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Reconciled directory scope",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-reconciled-directory-scope"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0022-appointment-state-machine.md",
+            "title": "ADR 0022: Enforce appointment lifecycle transitions",
+            "sha256": "6254196a1bf532cd3c694376571f7d279afacda1be42661617b7ee79ee58f42a",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Appointment registers and follow-up filters",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-appointment-registers-and-follow-up-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0023-dashboard-source-organization-and-tests.md",
+            "title": "ADR 0023: Dashboard source organization and dependency-free tests",
+            "sha256": "c35e470ba6fb80e5637076be5f6cf7b086e9750e957a62865eaee300aae436d6",
+            "disposition": "Partly superseded",
+            "note": "The old src/styles/Sass entry point is retired by ADR 0036; use current scripts for the test runner.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Single web workspace and ESM runtime",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-single-web-workspace-and-esm-runtime"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0024-retire-legacy-web-workspace.md",
+            "title": "ADR 0024: Retire the Legacy Web Workspace",
+            "sha256": "169059ae88fb123cdcb416cf5a7e9802753c7bed8f1dadb047ad5d9497fd3344",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Single web workspace and ESM runtime",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-single-web-workspace-and-esm-runtime"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0025-rename-dashboard-workspace-to-web.md",
+            "title": "ADR 0025: Rename the Dashboard Workspace to Web",
+            "sha256": "c3c52b6f605b6dd3e2c18bdf6bec57b05e4eeb0a2cccb8ec092e3a493cbc2ebc",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Single web workspace and ESM runtime",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-single-web-workspace-and-esm-runtime"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0026-doctor-profile-normalization.md",
+            "title": "ADR 0026: Normalize Doctor Identity Through Person Profiles",
+            "sha256": "5c608da59fd72e905c0ffa7281b9195bec5a8d332210d55aad3cef10f3a9da8d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Normalized doctor and facility identity",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-normalized-doctor-and-facility-identity"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0027-web-service-worker-offline-shell.md",
+            "title": "ADR 0027: Cache Only the Web Application Shell Offline",
+            "sha256": "ca98270fbec203dec634abc2f6e7fea744f409bd0789b1ce841cb04689d04b2e",
+            "disposition": "Reconciled",
+            "note": "Current liveness is GET /api/health, not the historical API-root probe; static-only caching remains applicable.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Offline shell and controlled releases",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-offline-shell-and-controlled-releases"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0028-demo-seed-account-fixtures.md",
+            "title": "ADR 0028: Standardize Local Demo Seed Accounts",
+            "sha256": "6b6b005be5179364e6ea79efe2b050cf383cb1d73f665077c7a83d3a7a735d78",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Synthetic directory and bounded history",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-synthetic-directory-and-bounded-history"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0029-demo-appointment-reference-length.md",
+            "title": "ADR 0029: Bound Demo Appointment References To The Schema Limit",
+            "sha256": "4c736934def4c0f9dbf87c9dc083fd0f7ab584e23725cc5fd0a0b842696e519f",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Synthetic directory and bounded history",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-synthetic-directory-and-bounded-history"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0030-uniform-seed-logging.md",
+            "title": "ADR 0030: Use Uniform, Colour-Coded Seed Logging",
+            "sha256": "3b2818accaafd8f1fa648296ab392aeb629a0c7b1d4dcab6f86f5f0463553655",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Safe seed logging and notification parity",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-safe-seed-logging-and-notification-parity"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0031-consolidated-contributor-guidance.md",
+            "title": "ADR 0031: Keep contributor guidance concise and durable",
+            "sha256": "c87ed3303cca453479fa198f529ede1d03e83fe4dbfa01da60c41916a32283c1",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Focused change documentation",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-focused-change-documentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0032-connected-care-product-objectives.md",
+            "title": "ADR 0032: Establish Connected Care Product Objectives",
+            "sha256": "11a49a5d5f213858a711e5ed6643249855a9a73166dd4b3394eb812098e15d69",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "product-direction",
+                    "requirement": "Implemented capability claims",
+                    "spec": "openspec/specs/product-direction/spec.md",
+                    "anchor": "requirement-implemented-capability-claims"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0033-shared-form-controls-and-session-exit.md",
+            "title": "ADR 0033: Shared Form Controls And Session Exit",
+            "sha256": "50cde5b2f61525eefe2809d57d887e65c1bf1019a19dfc59990232f6bca13349",
+            "disposition": "Reconciled",
+            "note": "Session return/expiry behavior is read with ADRs 0071 and 0119, not a blanket logout-on-expired-access-token rule.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Local session disposal and validated return paths",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-local-session-disposal-and-validated-return-paths"
+                },
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Shared fields and form-label metadata",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-shared-fields-and-form-label-metadata"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0034-purpose-built-role-dashboards-and-staff-appointment-creation.md",
+            "title": "ADR 0034: Use Purpose-Built Role Dashboards And Validated Staff Appointment Creation",
+            "sha256": "dd31b598a616e1d2532f09ffdae4bd86118d32040114348d2591de95738adb96",
+            "disposition": "Reconciled",
+            "note": "Current doctor queue SQL/guards govern facility-wide reads and attending-doctor writes; do not infer old own-doctor/cancelled-row scope.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Purpose-built operational dashboards",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-purpose-built-operational-dashboards"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0035-api-change-autonomy-and-project-wide-formatting.md",
+            "title": "ADR 0035: Include Required API Work And Source-Only Formatting Checks In Every Change",
+            "sha256": "05f5139e482a232d6d0134dcd31170f1a9bdd889f74490effb84730617032f22",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Focused change documentation",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-focused-change-documentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0036-web-component-scss-modules.md",
+            "title": "ADR 0036: Use Tailwind Utilities For Web Styling",
+            "sha256": "5757f04e707d13193d1a1f987beecff760d4370971048b4a400a6b8b36792777",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Tailwind and shared global styling",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-tailwind-and-shared-global-styling"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0037-patient-owned-profile.md",
+            "title": "ADR 0037: Patient-Owned Personal Profile",
+            "sha256": "8a6b43718f400b415da09406139769828e6b1b4061211a90bdd30c29fe2dd382",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-profile",
+                    "requirement": "Profile completeness and country selection",
+                    "spec": "openspec/specs/patient-profile/spec.md",
+                    "anchor": "requirement-profile-completeness-and-country-selection"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0039-readable-date-time-presentation.md",
+            "title": "ADR 0039: Shared readable date and time presentation",
+            "sha256": "539e725d8bffbe1920ce6874a3b1e7d99d54c94b41694a30f32bb4934805eab3",
+            "disposition": "Mapped",
+            "note": "Date-only values do not shift; instant display timezone is configurable and distinct from worker TIMEZONE.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Readable display and machine values",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-readable-display-and-machine-values"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0040-account-settings-layout.md",
+            "title": "ADR 0040: Account Settings Layout",
+            "sha256": "04df26b3ea9e2f2446acb58b82c8ee3be10562ef214d748c6ea02386dd7d6ace",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Account and dashboard layout primitives",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-account-and-dashboard-layout-primitives"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0041-uniform-dashboard-metric-cards.md",
+            "title": "ADR 0041: Uniform Dashboard Metric Cards",
+            "sha256": "403e43bc1daacb37cf78b64a44ca5c823f151d514095bf7aed54f5187c52b829",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Account and dashboard layout primitives",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-account-and-dashboard-layout-primitives"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0042-root-portal-and-database-wide-read-model.md",
+            "title": "0042: Root Portal And Database-Wide Read Model",
+            "sha256": "15a3c7530ec8effec587eef69c23b7b520dceb2b2b1676a035b9cbd2354ebe18",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Separate root portal and scoped clinician records",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-separate-root-portal-and-scoped-clinician-records"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0043-public-route-access-and-shared-ui-modules.md",
+            "title": "0043: Public Route Access And Shared UI Modules",
+            "sha256": "273e24e13d53a22c38db70d049d5f96f9ccc592b7fd9bd132d605fb29199e18d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Public routes and route presentation",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-public-routes-and-route-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0044-api-esm-emit-build.md",
+            "title": "ADR 0044: Emit The API As Node.js ESM",
+            "sha256": "09307b90b3e41414cf9137505c15a1b864757a5287be9d38c1024ea65e0db35e",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Single web workspace and ESM runtime",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-single-web-workspace-and-esm-runtime"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0045-longitudinal-development-appointment-seeding.md",
+            "title": "ADR 0045: Seed Longitudinal Development Appointment History",
+            "sha256": "74505eea85f6479f5ff0ec8456a8cecfbd93e746664d75c7fae72d42b14def86",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Synthetic directory and bounded history",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-synthetic-directory-and-bounded-history"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0046-facility-pdf-report-exports.md",
+            "title": "ADR 0046: Facility-scoped private PDF report exports",
+            "sha256": "f77e2406dd8aabdcc86626beaceecc57c70908a3b50c8ab5a4dca3d6bc3d41c9",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Shared report workspace with enforced role policy",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-shared-report-workspace-with-enforced-role-policy"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0047-facility-appointment-operations.md",
+            "title": "ADR 0047: Facility Appointment Operations",
+            "sha256": "3ef9066b0667f2d1b697d3b44aada87bc9e352d2b8cd5ae5ff8cb89dfab25c1f",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Appointment registers and follow-up filters",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-appointment-registers-and-follow-up-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0048-public-care-directory.md",
+            "title": "ADR 0048: Expose A Privacy-Safe Public Care Directory",
+            "sha256": "f2795e55d012eafd0bd9cccc697604a70e6d7e20bc1e40f0b690eac031fd07c5",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Reconciled empty and specialization search",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-reconciled-empty-and-specialization-search"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0049-public-portal-shell.md",
+            "title": "ADR 0049: Share the public portal shell",
+            "sha256": "e0463037eb0cc53ff7a79ae66ecfe489294a0d7b856b1fa8df52be3f6e486096",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Public routes and route presentation",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-public-routes-and-route-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0050-route-level-code-splitting.md",
+            "title": "ADR 0050: Route-level web code splitting",
+            "sha256": "b692283fad27d274d49294036a571eb212334baf40758c758a01d9518e617509",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Public routes and route presentation",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-public-routes-and-route-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0051-local-development-cors-origin.md",
+            "title": "ADR 0051: Local development CORS origin",
+            "sha256": "517e4053864eb61a0ad764985a494cdf868271420dd9ed3cbfae107aff66c78b",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Aligned origins and credentialed CORS",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-aligned-origins-and-credentialed-cors"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0051-user-theme-preference.md",
+            "title": "ADR 0051: User-scoped portal theme preference",
+            "sha256": "4d5cdbf854ad1a52e2364445c93cf9f50850e2c9dae1897be4a70cccea8ae4e6",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Theme preference and visual controls",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-theme-preference-and-visual-controls"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0052-public-generated-initials-avatars.md",
+            "title": "ADR 0052: Public generated initials avatars",
+            "sha256": "a24115c122a753caf6d76963621b7ab3e7666cb5f94015bf858e79b16d4d1e84",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-profile",
+                    "requirement": "Privacy-safe generated initials",
+                    "spec": "openspec/specs/patient-profile/spec.md",
+                    "anchor": "requirement-privacy-safe-generated-initials"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0053-root-specialization-catalog.md",
+            "title": "ADR 0053: Root-managed specialization catalog",
+            "sha256": "ecbb4549c666c98889b569896bc5d71fb6bcc0401b2d2d5443e3ee76f8bf8353",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Catalog and organization provisioning",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-catalog-and-organization-provisioning"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0054-normalized-facility-types.md",
+            "title": "ADR 0054: Normalize facility types through a lookup table",
+            "sha256": "86d95d53a3f4ee64711b04771faf09db04a093d431b8ba737e683444775c7968",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Normalized doctor and facility identity",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-normalized-doctor-and-facility-identity"
+                },
+                {
+                    "capability": "root-administration",
+                    "requirement": "Catalog and organization provisioning",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-catalog-and-organization-provisioning"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0055-shared-modal-transitions-and-specialization-search.md",
+            "title": "ADR 0055: Shared modal transitions and specialization-first directory search",
+            "sha256": "c6a573d43de4142681ecd2abb3c0862ec04d9aa476703ee5c411deb23b54e7ce",
+            "disposition": "Reconciled",
+            "note": "Current generic Modal prevents backdrop dismissal; specialized handoff confirmation behavior remains independently defined.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Shared modal and confirmation contract",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-shared-modal-and-confirmation-contract"
+                },
+                {
+                    "capability": "operational-search",
+                    "requirement": "Specialization and debounced role filtering",
+                    "spec": "openspec/specs/operational-search/spec.md",
+                    "anchor": "requirement-specialization-and-debounced-role-filtering"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0056-semantic-portal-navigation-and-bounded-pagination.md",
+            "title": "ADR 0056: Semantic portal navigation and bounded pagination",
+            "sha256": "ba3586cd9a9bddc6e65794a0e26c4e401d8401233f8a62da54fa2aa56731564c",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Pagination and shared directory headers",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-pagination-and-shared-directory-headers"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0057-clinical-modal-record-presentation.md",
+            "title": "ADR 0057: Clinical modal record presentation",
+            "sha256": "a58cbd9e55b2be30930722dc4e64d78ec0d483b13a26af6445b08f6e7d6e9906",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Shared modal and confirmation contract",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-shared-modal-and-confirmation-contract"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0058-dense-listing-presentation.md",
+            "title": "ADR 0058: Keep dense listing actions and email values readable",
+            "sha256": "29dd794feb2085c731b5a76fce5852e88ec644168edb4685ceea324935c88855",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Dense records and semantic actions",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-dense-records-and-semantic-actions"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0059-template-isolation-and-managed-file-delivery.md",
+            "title": "ADR 0059: Template isolation and managed file delivery",
+            "sha256": "b0d3829fee20060198eced8aa130e5f7abdac3f59f5227de289fd378ab693a7e",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Protected definitions and per-facility isolation",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-protected-definitions-and-per-facility-isolation"
+                },
+                {
+                    "capability": "files-assets",
+                    "requirement": "Owner and explicit-share presentation",
+                    "spec": "openspec/specs/files-assets/spec.md",
+                    "anchor": "requirement-owner-and-explicit-share-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0060-portal-template-and-file-management-ui.md",
+            "title": "ADR 0060: Portal template and file management UI",
+            "sha256": "4f1783d978f33906ac1e4606ebe9e969c4c08a6a352d5d30e058be730ef5ec03",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "files-assets",
+                    "requirement": "Owner and explicit-share presentation",
+                    "spec": "openspec/specs/files-assets/spec.md",
+                    "anchor": "requirement-owner-and-explicit-share-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0061-full-width-portal-sidebar-navigation.md",
+            "title": "ADR 0061: Full-width portal sidebar navigation",
+            "sha256": "fee8b4695614c5ca5c503711d8b1aa51ea90ea431888df9f94b7048b845709a6",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Accessible shell navigation and facility snapshots",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-accessible-shell-navigation-and-facility-snapshots"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0062-appointment-list-date-ordering.md",
+            "title": "ADR 0062: Appointment List Date Ordering",
+            "sha256": "3d843f0c4507c8a710d2eef01b780ff30506ef89de62c749841500b60e7495d2",
+            "disposition": "Superseded default",
+            "note": "ADR 0090 replaces facility/root initial date sorting with updated time; ADR 0111 separately governs patient scheduled ordering.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Appointment registers and follow-up filters",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-appointment-registers-and-follow-up-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0063-doctor-detail-pages-by-portal-scope.md",
+            "title": "ADR 0063: Present doctor details as portal-scoped pages",
+            "sha256": "d4457cd30f6a73a00e62bd2f8c86c2a2fab44ce8f8436c3710512b794286f9d9",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Separate root portal and scoped clinician records",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-separate-root-portal-and-scoped-clinician-records"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0064-route-aware-browser-titles.md",
+            "title": "ADR 0064: Resolve browser titles from router routes",
+            "sha256": "2aac192c237e2bd4343e51a2cc198d589de94380c243b716c5ddaf50d89b3e67",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Public routes and route presentation",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-public-routes-and-route-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0065-uniform-admin-and-root-page-container.md",
+            "title": "ADR 0065: Uniform administrator and root page container",
+            "sha256": "abc4b85cd225bca175a2a38b709b822b80b763c77f7943485dddd50af7a6bd09",
+            "disposition": "Reconciled",
+            "note": "Current shell max-w-7xl ownership controls width; do not turn historical full-available-width wording into competing child wrappers.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Account and dashboard layout primitives",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-account-and-dashboard-layout-primitives"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0066-standalone-appointment-expiry-worker.md",
+            "title": "ADR 0066: Run overdue appointment expiry as a standalone worker",
+            "sha256": "d0114abc9197f05541215f47efec1d890c0f14d56ca5a0a6edb3450a8fe2330f",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "deployment-data",
+                    "requirement": "Expiry calendar and disposable reset boundaries",
+                    "spec": "openspec/specs/deployment-data/spec.md",
+                    "anchor": "requirement-expiry-calendar-and-disposable-reset-boundaries"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0067-pnpm-only-workspace-scripts.md",
+            "title": "ADR 0067: Use pnpm for workspace scripts and local executables",
+            "sha256": "48f41d6629b713f61ed3512d75644e944617be06a0e34c967193df51e6c5944b",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Package and formatting boundaries",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-package-and-formatting-boundaries"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0068-canonical-philippine-address-fields.md",
+            "title": "ADR 0068: Canonical Philippine city or municipality field",
+            "sha256": "3bdb33fe079c6f123ca1d7e047528a404634d03053f01638126fa56e044096b5",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Canonical Philippine locality",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-canonical-philippine-locality"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0069-portal-query-indexes-and-vitals-upsert.md",
+            "title": "ADR 0069: Portal query indexes and vitals upsert",
+            "sha256": "f1d595ad50fd75b4a51a3bb07186876c9e3a505b573a9a1016d62b703411849c",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Query constraints and authoritative audit time",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-query-constraints-and-authoritative-audit-time"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0070-patient-booking-modal-and-follow-up-visibility.md",
+            "title": "ADR 0070: Use modal patient booking and expose follow-up visit type",
+            "sha256": "3186f51639a54b50f1c652249a1e491f4e7731c5ff34f7c6854daa1bda63a482",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Route-owned records and schedule handoff",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-route-owned-records-and-schedule-handoff"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0071-protected-route-return-and-session-expiry.md",
+            "title": "ADR 0071: Protected Route Return And Session Expiry",
+            "sha256": "93183f0b780687645eca72ad7e751685ae337bffd305fffe611ca87a16232b40",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "browser-lifecycle",
+                    "requirement": "Local session disposal and validated return paths",
+                    "spec": "openspec/specs/browser-lifecycle/spec.md",
+                    "anchor": "requirement-local-session-disposal-and-validated-return-paths"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0072-patient-appointment-status-table.md",
+            "title": "ADR 0072: Present patient appointments as status-specific table pages",
+            "sha256": "235d3f3cdfd48e7b11e355f8ffd3d9bad13395b77b1883bd9285e5a3adaaedfa",
+            "disposition": "Superseded presentation",
+            "note": "ADR 0111 replaces status tabs with one filtered patient list; preserve owned-record and responsive-table boundaries.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0073-profile-country-directory-and-width.md",
+            "title": "ADR 0073: Full-width profile forms with the country directory",
+            "sha256": "998bbcad759cf57833852d07d0e76daac2a27b11edcc272ddd01027f50eba7ea",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-profile",
+                    "requirement": "Profile completeness and country selection",
+                    "spec": "openspec/specs/patient-profile/spec.md",
+                    "anchor": "requirement-profile-completeness-and-country-selection"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0074-root-directory-header-and-records-boundaries.md",
+            "title": "0074 Root directory header and records boundaries",
+            "sha256": "489e64bd9e763929c889c5970f9d8705568631d0e0221f9a78a876b6a5dafdd1",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Pagination and shared directory headers",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-pagination-and-shared-directory-headers"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0075-remember-token-column-name.md",
+            "title": "ADR 0075: Canonical Remember-Token Column Name",
+            "sha256": "61098536167877de4134feb7e23c47308341f09b5696e8e997a64246bf9aff39",
+            "disposition": "Partly superseded",
+            "note": "The schema rename remains; the no-remember-control observation is replaced by ADR 0119 refresh-cookie sessions.",
+            "targets": [
+                {
+                    "capability": "authentication",
+                    "requirement": "Remembered refresh and idle-session semantics",
+                    "spec": "openspec/specs/authentication/spec.md",
+                    "anchor": "requirement-remembered-refresh-and-idle-session-semantics"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0076-scoped-report-template-rendering.md",
+            "title": "ADR 0076: Scoped report template rendering",
+            "sha256": "cbe36ccdcd636cca1df3c21cc0ca7793d97a362a3fcb4b14768efa8e941fc672",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Protected definitions and per-facility isolation",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-protected-definitions-and-per-facility-isolation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0077-template-sample-delivery.md",
+            "title": "ADR 0077: Template sample delivery",
+            "sha256": "3f5e87af791445bc5246477219eb3e5679b99ac0c4f1a92a1898b18f9a39483b",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Fixture-only samples and specialized editors",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-fixture-only-samples-and-specialized-editors"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0078-portal-content-security-policy.md",
+            "title": "ADR 0078: Serve the portal Content Security Policy at the static-host boundary",
+            "sha256": "cb932663c2865da6987f5d3c5d4dccf9c7249112c824db0e0ddb676afe472b28",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Static host and content security",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-static-host-and-content-security"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0079-windows-nginx-local-production-host.md",
+            "title": "ADR 0079: Serve the local production portal through Windows Nginx",
+            "sha256": "4c626ff79aa5332b670d0b6c38677af70d5315b324a7aff4e884e66fb46d93e5",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Static host and content security",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-static-host-and-content-security"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0080-windows-nginx-api-host.md",
+            "title": "ADR 0080: Expose the local production API through a separate Windows Nginx host",
+            "sha256": "a6420e9f1b3e95565d7bafc92ae348052951220e884fe3a04719dbad5de38b26",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Aligned origins and credentialed CORS",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-aligned-origins-and-credentialed-cors"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0081-production-environment-profiles-and-build-scripts.md",
+            "title": "ADR 0081: Keep local production profiles and build commands explicit",
+            "sha256": "3c71056783b359af70863593e6b44c05f8b097ba02691679b41a75a47d4a3f0d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Production profiles and isolated runtime bundles",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-production-profiles-and-isolated-runtime-bundles"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0082-realtime-sse-notification-outbox.md",
+            "title": "ADR 0082: Deliver scoped portal updates through an SSE outbox",
+            "sha256": "a9ba84227a6ede508d0d2a9498b109f3fa267d43ee3baf11a97d4e3a376ed2c4",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "realtime-notifications",
+                    "requirement": "Commit-scoped SSE replay and privacy",
+                    "spec": "openspec/specs/realtime-notifications/spec.md",
+                    "anchor": "requirement-commit-scoped-sse-replay-and-privacy"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0083-patient-shared-files-and-root-professionals.md",
+            "title": "0083: Patient shared files and consolidated root clinical directory",
+            "sha256": "8a3699af763912b9569a314ebcf82b8696a76046239c1da0adbcdc726fd63df6",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "files-assets",
+                    "requirement": "Owner and explicit-share presentation",
+                    "spec": "openspec/specs/files-assets/spec.md",
+                    "anchor": "requirement-owner-and-explicit-share-presentation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0084-consolidated-clinician-directory-header.md",
+            "title": "ADR 0084: Consolidated clinician directory header",
+            "sha256": "e0ca295b30b14a80d2ac7e4db2267d11f249ce5cb08e97457b1fc8657f813c73",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Pagination and shared directory headers",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-pagination-and-shared-directory-headers"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0085-portal-announcements.md",
+            "title": "ADR 0085: Scope and safely render portal announcements",
+            "sha256": "60b6d9e0b095bac788603b71d528fc22391c40282702b8902e1084b84b0379c0",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "announcements",
+                    "requirement": "Publication timing and scoped alert acknowledgements",
+                    "spec": "openspec/specs/announcements/spec.md",
+                    "anchor": "requirement-publication-timing-and-scoped-alert-acknowledgements"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0086-root-facility-handoff-and-dark-feedback.md",
+            "title": "ADR 0086: Confirm root facility handoffs and preserve dark feedback semantics",
+            "sha256": "100d7e19635a323fe466aadb3580eb85d0d59cd9eb08972e39c754cc51a0abad",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Explicit facility handoff and dirty-form guard",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-explicit-facility-handoff-and-dirty-form-guard"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0087-root-appointment-workspace-boundary.md",
+            "title": "ADR 0087: Keep root appointments in the root workspace",
+            "sha256": "f8c730dfbf705c1cbb720033dc4e6a9adb6616a8afd3779008f95d94f5fa4a0d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Explicit facility handoff and dirty-form guard",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-explicit-facility-handoff-and-dirty-form-guard"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0088-semantic-portal-table-actions.md",
+            "title": "ADR 0088: Use semantic variants for administrator and root table actions",
+            "sha256": "4bd838d026ff670223357dd8bf0050064dc1451e91864530613aaa009d3cd7a1",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Dense records and semantic actions",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-dense-records-and-semantic-actions"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0089-local-docker-compose-runtime.md",
+            "title": "ADR 0089: Provide a local Docker Compose runtime",
+            "sha256": "b6c2d34d3328fcadf8edf6253de6a115bde66f3685922a2013285a6bfdab4bb1",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Local Compose persistence and browser runtime",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-local-compose-persistence-and-browser-runtime"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0089-table-loading-skeletons.md",
+            "title": "ADR 0089: Use shared loading skeletons in data tables",
+            "sha256": "e10a79791e4a37fa81132897af2a558d21701b9e6572214833a1884dc6f3cfb4",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Initial and retained refresh feedback",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-initial-and-retained-refresh-feedback"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0090-appointment-register-updated-sorting.md",
+            "title": "ADR 0090: Sort appointment registers by latest update",
+            "sha256": "f0c9122c0055c4183e1c93d9276904b3c37b37b2228041cc58f920b85c8650cb",
+            "disposition": "Partly superseded",
+            "note": "Facility/root updated sorting remains; ADR 0111 supersedes the patient initial ordering/presentation.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0090-list-refresh-controls.md",
+            "title": "ADR 0090: Use a shared labeled control to refresh portal lists",
+            "sha256": "25d68c7e5fedf3e5622e7feb49a5fd54da6809e18fa6f5b483c32cf756a22b5a",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Initial and retained refresh feedback",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-initial-and-retained-refresh-feedback"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0091-page-action-control-consistency.md",
+            "title": "ADR 0091: Standardize portal page-action controls",
+            "sha256": "9938cda81adc811d87cadd9b796284879e3147e3830f76f9ed2ad135caeb0a72",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Attached page-action bars",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-attached-page-action-bars"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0091-portal-appointment-date-filtering-and-page-actions.md",
+            "title": "ADR 0091: Portal appointment date filtering and page actions",
+            "sha256": "94d54905db889265a2a3c20b72bc602b0e9bef30eadcfe52c471d14376bbd286",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Appointment registers and follow-up filters",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-appointment-registers-and-follow-up-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0092-nursing-clinical-intake-navigation.md",
+            "title": "ADR 0092: Nursing clinical-intake navigation",
+            "sha256": "32f1106cfa7f5384ebf2148a83d82e023da713093d1c1a70edad8c8ef825beea",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "clinical-intake",
+                    "requirement": "Intake navigation and preserved recorder",
+                    "spec": "openspec/specs/clinical-intake/spec.md",
+                    "anchor": "requirement-intake-navigation-and-preserved-recorder"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0092-retained-list-refresh-overlay.md",
+            "title": "ADR 0092: Retain list content during refreshes",
+            "sha256": "93b12004aba665a0ed4604fcfc04f7b6d7232bc73c5e7eac284cecbc732d3b78",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Initial and retained refresh feedback",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-initial-and-retained-refresh-feedback"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0093-filled-portal-actions.md",
+            "title": "ADR 0093: Use filled treatments for portal actions",
+            "sha256": "28bea5833cfaadaed0cf38f0e89d099d2bdc88472384d3221772ac71ce1d593d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Dense records and semantic actions",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-dense-records-and-semantic-actions"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0094-appointment-follow-up-filter-and-clinical-intake-label.md",
+            "title": "ADR 0094: Clarify clinical-intake actions and filter appointment follow-ups",
+            "sha256": "977b79c27df49704594151e8613c14cc64d60e4f1440b8c754e0bcf54cac3d36",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "facility-operations",
+                    "requirement": "Appointment registers and follow-up filters",
+                    "spec": "openspec/specs/facility-operations/spec.md",
+                    "anchor": "requirement-appointment-registers-and-follow-up-filters"
+                },
+                {
+                    "capability": "clinical-intake",
+                    "requirement": "Intake navigation and preserved recorder",
+                    "spec": "openspec/specs/clinical-intake/spec.md",
+                    "anchor": "requirement-intake-navigation-and-preserved-recorder"
+                },
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Shared report workspace with enforced role policy",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-shared-report-workspace-with-enforced-role-policy"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0095-public-account-consent-and-human-verification.md",
+            "title": "ADR 0095: Protect public account entry with consent and internal verification",
+            "sha256": "c919d2c4a500bc69032ef7c29f6c40131f85e6bd9376834d6c521698ae5c51c4",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-profile",
+                    "requirement": "Profile completeness and country selection",
+                    "spec": "openspec/specs/patient-profile/spec.md",
+                    "anchor": "requirement-profile-completeness-and-country-selection"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0096-single-root-appointment-view-action.md",
+            "title": "ADR 0096: Render one View action per root appointment row",
+            "sha256": "99783727d150195d1ff7c5b22666308ba7285aac1bc594c318b28b1fef899b88",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Dense records and semantic actions",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-dense-records-and-semantic-actions"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0097-avatar-account-menu-and-tools-workspace.md",
+            "title": "ADR 0097: Centralize account actions and add scoped tools workspaces",
+            "sha256": "29ba5e0c1b957d7e8fae5faf39904858650c63255f45407b9b909644289f8d9c",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Account menu and scoped tools",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-account-menu-and-scoped-tools"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0098-disposable-local-database-truncation.md",
+            "title": "ADR 0098: Provide an explicit disposable database truncation command",
+            "sha256": "d629421b1acb147e54df4a81a550ff977453dcf12960074efbd5ca0cef79dcda",
+            "disposition": "Runtime discrepancy",
+            "note": "The low-level reset does not migrate, but the current package db:truncate script chains db:migrate; never use on production.",
+            "targets": [
+                {
+                    "capability": "deployment-data",
+                    "requirement": "Expiry calendar and disposable reset boundaries",
+                    "spec": "openspec/specs/deployment-data/spec.md",
+                    "anchor": "requirement-expiry-calendar-and-disposable-reset-boundaries"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0099-seeded-notification-parity.md",
+            "title": "ADR 0099: Keep seeded membership and appointment notifications aligned with application mutations",
+            "sha256": "b4a0c2529516f824729402f95a5757336d0444f81d446848e11d660b084336ca",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Safe seed logging and notification parity",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-safe-seed-logging-and-notification-parity"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0100-admin-root-topbar-theme-switch.md",
+            "title": "ADR 0100: Shared administrator and root top-bar theme switch",
+            "sha256": "1181138555a97a64c1f224bacec3dcb44715bfdf60fc68f6ed6fadb42c939016",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Theme preference and visual controls",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-theme-preference-and-visual-controls"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0101-admin-root-page-control-bars.md",
+            "title": "ADR 0101: Standardize administrator and root page control bars",
+            "sha256": "d5d75c914e62b4f75be5aa587ac37f560140829e9d3e6c1b3e1d63b05ba696de",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Attached page-action bars",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-attached-page-action-bars"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0102-dark-theme-switch-and-utility-icon-contrast.md",
+            "title": "ADR 0102: Preserve dark-theme switch and utility-icon contrast",
+            "sha256": "598f786a6ac5ff2a016b2fcab7c9711fa3d2894693d1fd0ad3e8cd0791a9ddec",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Theme preference and visual controls",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-theme-preference-and-visual-controls"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0103-debounced-portal-search-and-member-role-filter.md",
+            "title": "ADR 0103: Debounce privileged portal searches and filter facility members by role",
+            "sha256": "f52b842099b5df7b37e948cadd0f39b5eb4ab4f172e436eaace6331fa6f5e80f",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "operational-search",
+                    "requirement": "Specialization and debounced role filtering",
+                    "spec": "openspec/specs/operational-search/spec.md",
+                    "anchor": "requirement-specialization-and-debounced-role-filtering"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0104-root-event-log-workspace-presentation.md",
+            "title": "ADR 0104: Align the root event-log workspace with portal records patterns",
+            "sha256": "ee7b02ea2545e7403d81378e7c4033823850a3ad95c0d0cc49ce20d1ac3e4c83",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "monitoring",
+                    "requirement": "Curated cursor audit and optional filters",
+                    "spec": "openspec/specs/monitoring/spec.md",
+                    "anchor": "requirement-curated-cursor-audit-and-optional-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0105-curated-event-logs-and-template-editors.md",
+            "title": "ADR 0105: Curated Event Logs and template-specific editors",
+            "sha256": "c0f33a2fadbceb861e35fbd360db7886b54b241977ac783010784cd8a7e1ad6b",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Fixture-only samples and specialized editors",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-fixture-only-samples-and-specialized-editors"
+                },
+                {
+                    "capability": "monitoring",
+                    "requirement": "Curated cursor audit and optional filters",
+                    "spec": "openspec/specs/monitoring/spec.md",
+                    "anchor": "requirement-curated-cursor-audit-and-optional-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0106-tabler-web-iconography.md",
+            "title": "ADR 0106: Tabler web iconography",
+            "sha256": "62907c560720b3c3af4f3fa8b7c7b838aca792e68e4ac539a4957c2b2a5b765b",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Iconography and document surfaces",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-iconography-and-document-surfaces"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0107-shared-report-workspace.md",
+            "title": "0107: Shared Report Workspace",
+            "sha256": "8108c001b356fb846e64b36849ff6b8eb3185faab3f8a98bdbffdd1067845fa3",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Shared report workspace with enforced role policy",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-shared-report-workspace-with-enforced-role-policy"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0108-page-action-search-icon-inset.md",
+            "title": "0108: Page-Action Search Icon Inset",
+            "sha256": "5a179b79da9f2462339fbdded906a9e9c54b47bc7a5489a72f20adefc76ac9e2",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Attached page-action bars",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-attached-page-action-bars"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0109-admin-portal-root-announcements-route.md",
+            "title": "0109: Administrator-Portal Root Announcements Route",
+            "sha256": "ee818046d800719c6604cb781ed0195ca3d79545fcc334370e2a519fc161452c",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "announcements",
+                    "requirement": "Publication timing and scoped alert acknowledgements",
+                    "spec": "openspec/specs/announcements/spec.md",
+                    "anchor": "requirement-publication-timing-and-scoped-alert-acknowledgements"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0110-root-portal-visual-controls.md",
+            "title": "ADR 0110: Root-managed operational portal visual controls",
+            "sha256": "f98e3204e49dcb3c344f2adc10942f76973aa1dab2207ade28eb7ab70859b792",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Theme preference and visual controls",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-theme-preference-and-visual-controls"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0111-patient-appointment-list-filter.md",
+            "title": "ADR 0111: Use one filtered patient appointment list",
+            "sha256": "38bc2d1536097ee53fde6afca87c876e6c5a46eade297d044c947cf6be96d089",
+            "disposition": "Current replacement",
+            "note": "Current single patient list supersedes ADR 0072 and the patient default in ADR 0090.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0112-patient-outcomes-workspace.md",
+            "title": "ADR 0112: Provide a patient-only outcomes workspace",
+            "sha256": "a491e10c020ae23a8d316b0432cda0fbfe1f8f405272b286c75ff41180b51c0a",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0113-complete-demo-appointment-and-root-presence-fixtures.md",
+            "title": "ADR 0113: Complete demo appointment fixtures and root presence visibility",
+            "sha256": "bac7e26a5db1481da194a3efe6e895486b2877d71a9068a1415f81759541f373",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Workflow-complete intake fixtures",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-workflow-complete-intake-fixtures"
+                },
+                {
+                    "capability": "monitoring",
+                    "requirement": "Root presence and system diagnostics",
+                    "spec": "openspec/specs/monitoring/spec.md",
+                    "anchor": "requirement-root-presence-and-system-diagnostics"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0114-optional-event-log-date-filters.md",
+            "title": "ADR 0114: Build optional event-log date filters conditionally",
+            "sha256": "16729243f70436f8a1304692848ac5504e93842f285d39e40980b40114d8f8a4",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "monitoring",
+                    "requirement": "Curated cursor audit and optional filters",
+                    "spec": "openspec/specs/monitoring/spec.md",
+                    "anchor": "requirement-curated-cursor-audit-and-optional-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0114-root-organization-directory.md",
+            "title": "ADR 0114: Root organization directory",
+            "sha256": "4b51b2884b7114203d70e4582cb6077a84cfd7832e28fe296f7038fa942a0dfb",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Catalog and organization provisioning",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-catalog-and-organization-provisioning"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0115-appointment-reference-presentation.md",
+            "title": "ADR 0115: Present appointment references as ordinary interface text",
+            "sha256": "c51b4aeea082f4a598d4d7666463a9a3f25394cf51bf1f136e22d2c7bd87971e",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Dense records and semantic actions",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-dense-records-and-semantic-actions"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0116-clinical-intake-demo-fixtures.md",
+            "title": "ADR 0116: Seed current-day clinical-intake fixtures per facility",
+            "sha256": "5d08c69b324c9895407590e9cabe68e3aa1f0f3304a842836b055bd9fa3e960f",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Workflow-complete intake fixtures",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-workflow-complete-intake-fixtures"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0117-patient-detail-workspace-consistency.md",
+            "title": "ADR 0117: Align patient detail routes with the patient workspace",
+            "sha256": "22ea1bb6fefcc7dbea22b7f65bede9afce798c515fbbd2be6da1b4d21fe4dd57",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0118-patient-appointment-register-focus.md",
+            "title": "ADR 0118: Keep patient registers focused on scheduling and care milestones",
+            "sha256": "bf9be6da8bad70dc6ccb2d10f7ec2656914c18c24f8dd9c3a0d4464a7ff9f752",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "patient-appointments",
+                    "requirement": "Current patient registers and completed outcomes",
+                    "spec": "openspec/specs/patient-appointments/spec.md",
+                    "anchor": "requirement-current-patient-registers-and-completed-outcomes"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0119-rotating-refresh-tokens-and-remembered-sessions.md",
+            "title": "ADR 0119: Rotating Refresh Tokens and Remembered Sessions",
+            "sha256": "c7f5e68d6120f67102434ccd58ebfb2d4f1f49d0bf864095b69beeeb05eee730",
+            "disposition": "Current replacement",
+            "note": "Short-lived access JWTs are renewed by the rotating HttpOnly refresh workflow; old forced-expiry behavior is historical.",
+            "targets": [
+                {
+                    "capability": "authentication",
+                    "requirement": "Remembered refresh and idle-session semantics",
+                    "spec": "openspec/specs/authentication/spec.md",
+                    "anchor": "requirement-remembered-refresh-and-idle-session-semantics"
+                },
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Aligned origins and credentialed CORS",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-aligned-origins-and-credentialed-cors"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0120-cloudflare-tunnel-public-ingress.md",
+            "title": "ADR 0120: Cloudflare Tunnel Public Ingress",
+            "sha256": "51011f22de11b02424373e1376e313866f697ff3192f0c19ba91d4c847d74620",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Tunnel and process supervision",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-tunnel-and-process-supervision"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0121-public-and-patient-network-directory.md",
+            "title": "ADR 0121: Present a privacy-safe active facility network",
+            "sha256": "89434955268902234332e428dcf82245d1fb313342ed0890b1dbc2b458adfd61",
+            "disposition": "Refined",
+            "note": "ADR 0123 patient-directory eligibility further requires an active doctor assignment/account for facility inclusion.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Paginated active network and URL state",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-paginated-active-network-and-url-state"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0122-network-directory-pagination-and-seed-profiles.md",
+            "title": "ADR 0122: Network directory pagination and seed profiles",
+            "sha256": "6fefffe3084d4740732dee6f6a0632d7a74acb0bfa09a447139f3b8287edbc38",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Paginated active network and URL state",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-paginated-active-network-and-url-state"
+                },
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Production baseline versus load fixtures",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-production-baseline-versus-load-fixtures"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0123-authenticated-public-portal-account-controls.md",
+            "title": "ADR 0123: Authenticated public-portal account controls",
+            "sha256": "46e37ccd8076a55341674480c3539ba1efae078e0c5c03443d9d565e1c7fd3e1",
+            "disposition": "Refined",
+            "note": "Read with ADR 0129 pending setup: My Portal is withheld from unassigned facility accounts.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Role and assignment aware public entry",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-role-and-assignment-aware-public-entry"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0123-patient-directory-doctor-eligibility.md",
+            "title": "0123: Patient directory doctor eligibility",
+            "sha256": "0b86e437207bcbd5bd2c10903d5efc212ffa6fd972d4def817d6d3a72eeba476",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Paginated active network and URL state",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-paginated-active-network-and-url-state"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0123-pm2-production-process-supervision.md",
+            "title": "ADR 0123: Supervise production API processes with PM2",
+            "sha256": "fb1cb6726f2d756af8b876dfdce2f99c8a497c163f754f6a1d54b1286efc8652",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Tunnel and process supervision",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-tunnel-and-process-supervision"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0124-network-directory-search-query-persistence.md",
+            "title": "ADR 0124: Persist network directory searches in the URL",
+            "sha256": "a9f1d4a82ceae1eaa223ba567b5454ba2a07a830d0ee420028b9fa5abd61cb74",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Paginated active network and URL state",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-paginated-active-network-and-url-state"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0125-root-directory-account-retirement.md",
+            "title": "ADR 0125: Root directory account editing and retirement",
+            "sha256": "67474b34712567ddf85a28de252aafa866fdd2bff7223ed68d6839785bf2098d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Credential-confirmed retirement and restoration",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-credential-confirmed-retirement-and-restoration"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0126-doctor-schedule-nurse-pairing.md",
+            "title": "ADR 0126: Doctor schedule nurse pairing",
+            "sha256": "6159219327afe95f7beeca32afdd0e2796613f2278ce1d27453dbfa39dd1dcc0",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "doctor-scheduling",
+                    "requirement": "Optional supporting nurse eligibility",
+                    "spec": "openspec/specs/doctor-scheduling/spec.md",
+                    "anchor": "requirement-optional-supporting-nurse-eligibility"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0126-root-account-status-and-retirement-confirmation.md",
+            "title": "0126 Root account status and retirement confirmation",
+            "sha256": "0b0676db72a375a22f61c21f276df2f14dd81043a84109ac01d15c86e05b0231",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Credential-confirmed retirement and restoration",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-credential-confirmed-retirement-and-restoration"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0127-root-account-restoration.md",
+            "title": "ADR 0127: Root account restoration lifecycle",
+            "sha256": "dee4d26e9a37e5e8cc290e503c214e3303828ea66be09e6ae0e98700116eb2f0",
+            "disposition": "Partly superseded",
+            "note": "ADR 0133 permits retained-record editing of inactive staff/clinicians without reactivation; do not enforce restore-only actions universally.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Credential-confirmed retirement and restoration",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-credential-confirmed-retirement-and-restoration"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0128-portable-api-runtime-bundle.md",
+            "title": "ADR 0128: Produce a portable API runtime bundle",
+            "sha256": "f6f3f24c92fb98d22fe4e1a9e958dc1eaf8d55802c1784f9063a3fd4fe2c3d97",
+            "disposition": "Internal contradiction resolved",
+            "note": "The ADR both includes and excludes migration tooling. Current bundler and ADR 0136 provide migration/key commands; record inclusion and keep secrets excluded.",
+            "targets": [
+                {
+                    "capability": "release-ingress",
+                    "requirement": "Production profiles and isolated runtime bundles",
+                    "spec": "openspec/specs/release-ingress/spec.md",
+                    "anchor": "requirement-production-profiles-and-isolated-runtime-bundles"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0128-root-user-provisioning.md",
+            "title": "128. Root user provisioning from the database-wide directory",
+            "sha256": "8bbeaaa1eef9d3302735a1841a173af1da5e947d5595f65922b26a8331de6bcf",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Account provisioning and assignment management",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-account-provisioning-and-assignment-management"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0129-appointment-vital-recorder-attribution.md",
+            "title": "ADR 0129: Appointment vital-recorder attribution",
+            "sha256": "7c0556fe151f859004f9592b4b3e37a0e71f2fd16b2136491ae965563e239d33",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "clinical-intake",
+                    "requirement": "Intake navigation and preserved recorder",
+                    "spec": "openspec/specs/clinical-intake/spec.md",
+                    "anchor": "requirement-intake-navigation-and-preserved-recorder"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0129-guest-empty-care-search.md",
+            "title": "ADR 0129: Guest facility discovery without a keyword",
+            "sha256": "a6ddb62068785d694716ce0b05296ea7e53a5713529306c170707dbc101f6af1",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Reconciled empty and specialization search",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-reconciled-empty-and-specialization-search"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0129-pending-facility-account-setup.md",
+            "title": "129. Pending setup landing page for unassigned facility accounts",
+            "sha256": "9748247441b161a11c36d52d7a4d27cf8b5ca72dd361eec5f325b21e36e178ea",
+            "disposition": "Current refinement",
+            "note": "Optional explicit facility provisioning and pending setup refine earlier root-user provisioning without creating implicit access.",
+            "targets": [
+                {
+                    "capability": "public-care-network",
+                    "requirement": "Role and assignment aware public entry",
+                    "spec": "openspec/specs/public-care-network/spec.md",
+                    "anchor": "requirement-role-and-assignment-aware-public-entry"
+                },
+                {
+                    "capability": "root-administration",
+                    "requirement": "Account provisioning and assignment management",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-account-provisioning-and-assignment-management"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0130-light-tiptap-document-surfaces.md",
+            "title": "ADR 0130: Light TipTap document surfaces",
+            "sha256": "2abaec0c847cd76caa8f9b9ff65a7534496ae08717aae56bfbaf7b20788a1942",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Iconography and document surfaces",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-iconography-and-document-surfaces"
+                },
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Fixture-only samples and specialized editors",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-fixture-only-samples-and-specialized-editors"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0130-root-user-facility-assignment-management.md",
+            "title": "130. Root management of user facility assignments",
+            "sha256": "1921c779aa2685e6e49510a0c25dd09921bebd9b3d64a49edbc623d34b142ddd",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Account provisioning and assignment management",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-account-provisioning-and-assignment-management"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0131-windows-pdf-browser-fallback.md",
+            "title": "ADR 0131: Recover local Windows PDF rendering with Microsoft Edge",
+            "sha256": "0303d13b6c43503d9816f26b45bb84bdcfa56ee303b694c5c868975242a35e26",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Operator-controlled PDF fallback",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-operator-controlled-pdf-fallback"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0132-portal-form-label-metadata.md",
+            "title": "ADR 0132: Portal form-label metadata",
+            "sha256": "fd2443150c5edcb9a94dafbfaaff6f9b6be279ec8e8cd7aa0fd117786a399be8",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "portal-controls",
+                    "requirement": "Shared fields and form-label metadata",
+                    "spec": "openspec/specs/portal-controls/spec.md",
+                    "anchor": "requirement-shared-fields-and-form-label-metadata"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0133-canonical-clinician-routes-and-seed-attribution.md",
+            "title": "ADR 0133: Canonical clinician routes and seed attribution",
+            "sha256": "932caa675c754c4ec2dd5f8dfda38aad303f0915776eddb9160b368c6c85cfc3",
+            "disposition": "Current replacement",
+            "note": "Canonical clinician/staff routes and inactive edit behavior refine earlier directory/restoration presentation.",
+            "targets": [
+                {
+                    "capability": "root-administration",
+                    "requirement": "Credential-confirmed retirement and restoration",
+                    "spec": "openspec/specs/root-administration/spec.md",
+                    "anchor": "requirement-credential-confirmed-retirement-and-restoration"
+                },
+                {
+                    "capability": "clinical-intake",
+                    "requirement": "Intake navigation and preserved recorder",
+                    "spec": "openspec/specs/clinical-intake/spec.md",
+                    "anchor": "requirement-intake-navigation-and-preserved-recorder"
+                },
+                {
+                    "capability": "development-fixtures",
+                    "requirement": "Workflow-complete intake fixtures",
+                    "spec": "openspec/specs/development-fixtures/spec.md",
+                    "anchor": "requirement-workflow-complete-intake-fixtures"
+                },
+                {
+                    "capability": "templates-reporting",
+                    "requirement": "Protected definitions and per-facility isolation",
+                    "spec": "openspec/specs/templates-reporting/spec.md",
+                    "anchor": "requirement-protected-definitions-and-per-facility-isolation"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0134-root-event-log-detail-inspection.md",
+            "title": "ADR 0134: Keep root event-log inspection actionable and privacy-bounded",
+            "sha256": "e1cd27cd4fb3e6da51d6089d96689e4065eddc7bb35966ef6d0e00167cd58409",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "monitoring",
+                    "requirement": "Curated cursor audit and optional filters",
+                    "spec": "openspec/specs/monitoring/spec.md",
+                    "anchor": "requirement-curated-cursor-audit-and-optional-filters"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0135-database-managed-updated-at-timestamps.md",
+            "title": "ADR 0135: Manage `updated_at` timestamps in PostgreSQL",
+            "sha256": "648ea5f8ea28167b0656eb07e8f6739969b763cf61e5d69cb3f8875d845d4fd5",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "data-model",
+                    "requirement": "Query constraints and authoritative audit time",
+                    "spec": "openspec/specs/data-model/spec.md",
+                    "anchor": "requirement-query-constraints-and-authoritative-audit-time"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0136-api-clinical-field-encryption.md",
+            "title": "ADR 0136: API clinical field encryption with external key files",
+            "sha256": "b661c0b8e91664fcf0edf31b2a8ba98604c289e6d49cc892bf392c8667aa3412",
+            "disposition": "Implemented; rollout separate",
+            "note": "Implementation is recorded; production key provisioning/data conversion is not certified by ADR acceptance or tests.",
+            "targets": [
+                {
+                    "capability": "clinical-encryption",
+                    "requirement": "ADR-scoped encryption architecture",
+                    "spec": "openspec/specs/clinical-encryption/spec.md",
+                    "anchor": "requirement-adr-scoped-encryption-architecture"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0137-production-clinical-encryption-backfill.md",
+            "title": "ADR 0137: Production-safe clinical encryption backfill",
+            "sha256": "7a72435e66933ec96045d9e44cb479e311e92c9b3e632edaa0650d2feec112b1",
+            "disposition": "Implemented; rollout separate",
+            "note": "Development safeguards are complete in eb325435; production backups, conversion, verification, and restart remain operator tasks.",
+            "targets": [
+                {
+                    "capability": "clinical-backfill",
+                    "requirement": "Production completion evidence",
+                    "spec": "openspec/specs/clinical-backfill/spec.md",
+                    "anchor": "requirement-production-completion-evidence"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0138-adr-derived-openspec-and-completion-archives.md",
+            "title": "ADR 0138: Trace OpenSpec requirements to ADRs and archive completed work",
+            "sha256": "f2597a9b62f7b7a6ea12951a5634d04afd7d252a15e9f31ffdebbca4b5e7560d",
+            "disposition": "Mapped decision",
+            "note": "Reviewed decision mapped to the named contract; mapping is not a runtime or deployment completion certificate.",
+            "targets": [
+                {
+                    "capability": "workspace-engineering",
+                    "requirement": "Decision provenance and completion archives",
+                    "spec": "openspec/specs/workspace-engineering/spec.md",
+                    "anchor": "requirement-decision-provenance-and-completion-archives"
+                }
+            ]
+        },
+        {
+            "file": "docs/adr/0139-production-postgresql-lan-startup.md",
+            "title": "ADR 0139: Wait for the production LAN before starting PostgreSQL",
+            "sha256": "430e528554793670ab1cd346ccd2344102d908352295459eadfffcb2302b7ad2",
+            "disposition": "Deployed; reboot verification pending",
+            "note": "LAN listener, TLS handshake, authenticated LAN-address query, and API health verified on 2026-11-03; startup dependency installed without rebooting production.",
+            "targets": [
+                {
+                    "capability": "deployment-data",
+                    "requirement": "Production PostgreSQL LAN readiness",
+                    "spec": "openspec/specs/deployment-data/spec.md",
+                    "anchor": "requirement-production-postgresql-lan-readiness"
+                }
+            ]
+        }
+    ]
+}

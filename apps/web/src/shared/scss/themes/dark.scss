@@ -1,0 +1,1198 @@
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --portal-canvas: #23272d;
+    --portal-surface: #252b32;
+    --portal-surface-raised: #2d363e;
+    --portal-input: #384048;
+    --portal-control: #30363c;
+    --portal-text: #d8e2ea;
+    --portal-muted-text: #aab8c5;
+    --portal-subtle-text: #7f91a1;
+    --portal-border: #354554;
+    --portal-accent: #2dd4bf;
+    --portal-sidebar: #181e24;
+    --portal-sidebar-account: #14191e;
+    --portal-scrollbar-track: #192027;
+    --portal-scrollbar-thumb: #526575;
+    --portal-scrollbar-thumb-hover: #7590a4;
+}
+
+:root[data-theme='dark'] body {
+    background: var(--portal-canvas);
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] body {
+    a,
+    button {
+        transition: all 0.3s ease !important;
+    }
+}
+
+/* Shared portal scroll regions stay discoverable on low-light surfaces. */
+:root[data-theme='dark'] .portal-shell {
+    scrollbar-color: var(--portal-scrollbar-thumb) var(--portal-scrollbar-track);
+    scrollbar-width: thin;
+}
+
+:root[data-theme='dark'] .portal-shell *::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+}
+
+:root[data-theme='dark'] .portal-shell *::-webkit-scrollbar-track {
+    background: var(--portal-scrollbar-track);
+}
+
+:root[data-theme='dark'] .portal-shell *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--portal-scrollbar-track);
+    border-radius: 9999px;
+    background: var(--portal-scrollbar-thumb);
+}
+
+:root[data-theme='dark'] .portal-shell *::-webkit-scrollbar-thumb:hover {
+    background: var(--portal-scrollbar-thumb-hover);
+}
+
+/* Neutral utility colors make up the portal's cards, tables, menus, and dialogs. */
+:root[data-theme='dark']
+    :is(
+        .bg-white,
+        .bg-white\/70,
+        .bg-white\/80,
+        .bg-white\/90,
+        .bg-white\/95,
+        .bg-slate-50,
+        .bg-slate-50\/60,
+        .bg-slate-50\/70,
+        .bg-slate-50\/80,
+        .bg-slate-50\/90,
+        .bg-gray-50,
+        .bg-slate-100,
+        .bg-gray-100\/40
+    ) {
+    background-color: var(--portal-surface) !important;
+}
+
+/* Report-card accents retain their light-theme semantic colors for quick scanning. */
+:root[data-theme='dark'] .report-card__tone.bg-teal-700 {
+    background-color: #0f766e !important;
+}
+
+:root[data-theme='dark'] .report-card__tone.bg-cyan-700 {
+    background-color: #0e7490 !important;
+}
+
+:root[data-theme='dark'] .report-card__tone.bg-emerald-700 {
+    background-color: #047857 !important;
+}
+
+:root[data-theme='dark'] .report-card__tone.bg-violet-700 {
+    background-color: #6d28d9 !important;
+}
+
+:root[data-theme='dark'] .report-card__tone.bg-indigo-700 {
+    background-color: #4338ca !important;
+}
+
+:root[data-theme='dark'] .report-card__tone.bg-amber-700 {
+    background-color: #b45309 !important;
+}
+
+:root[data-theme='dark'] :is(.bg-slate-200, .bg-slate-300) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark']
+    :is(.text-ink, .text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700, .text-gray-800, .text-teal-950) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.text-slate-600, .text-slate-500, .text-gray-500, .text-slate-400) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark']
+    :is(
+        .border-slate-100,
+        .border-slate-200,
+        .border-slate-300,
+        .border-gray-200,
+        .border-gray-300,
+        .divide-slate-100,
+        .divide-slate-200
+    ) {
+    border-color: var(--portal-border) !important;
+}
+
+:root[data-theme='dark'] .member-list > :not(:last-child) {
+    border-bottom-color: var(--portal-border) !important;
+}
+
+:root[data-theme='dark'] .member-list-header {
+    border-color: var(--portal-border) !important;
+}
+
+/* Keep contextual notices legible while muting their light-mode fills for low-light use. */
+:root[data-theme='dark']
+    :is(.bg-mint, .bg-mint\/60, .bg-teal-50, .bg-teal-50\/40, .bg-teal-50\/50, .bg-teal-50\/60, .bg-teal-50\/70) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .bg-teal-100 {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.bg-sky-50, .bg-sky-50\/70) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.bg-emerald-50, .bg-emerald-50\/70) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .bg-emerald-100 {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.bg-amber-50, .bg-amber-50\/70) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.bg-amber-100, .bg-amber-200) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.bg-red-50, .bg-red-50\/70) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .bg-red-100 {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .bg-violet-50 {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] :is(.text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900, .text-clinical) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.text-sky-700, .text-sky-800, .text-sky-900, .text-sky-950) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.text-emerald-700, .text-emerald-800, .text-emerald-900, .text-emerald-950) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.text-red-600, .text-red-700, .text-red-800, .text-red-950) {
+    color: var(--portal-text) !important;
+}
+
+/* Dashboard and status accents use the same accessible foreground treatment on dark surfaces. */
+:root[data-theme='dark'] :is(.text-violet-700, .text-violet-800) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .text-rose-700 {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .text-cyan-700 {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .text-indigo-700 {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+    border-color: var(--portal-border);
+    background-color: var(--portal-input);
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] :is(input:not([type='checkbox']):not([type='radio']), select, textarea):hover:not(:disabled) {
+    border-color: var(--portal-text);
+}
+
+:root[data-theme='dark'] :is(input:not([type='checkbox']):not([type='radio']), select, textarea):focus {
+    border-color: var(--portal-accent);
+    box-shadow: 0 0 0 4px rgb(159 165 178 / 0.16);
+}
+
+:root[data-theme='dark'] :is(input, select, textarea):disabled {
+    border-color: var(--portal-border);
+    background-color: var(--portal-canvas);
+    color: var(--portal-subtle-text);
+}
+
+/* Native selection controls need explicit dark-mode colors because accent-color alone leaves an opaque light surface in some browsers. */
+:root[data-theme='dark'] :is(input[type='checkbox'], input[type='radio']) {
+    border-color: var(--portal-border);
+    background-color: var(--portal-input);
+    accent-color: var(--portal-text);
+}
+
+:root[data-theme='dark'] :is(input[type='checkbox'], input[type='radio']):checked {
+    border-color: var(--portal-text);
+    background-color: var(--portal-surface-raised);
+}
+
+:root[data-theme='dark'] :is(input, textarea)::placeholder {
+    color: var(--portal-subtle-text);
+}
+
+/* Preserve semantic Tailwind button fills while making shared button states clear in dark mode. */
+:root[data-theme='dark'] .portal-shell :is(button, [role='button']):focus-visible {
+    outline-color: var(--portal-accent);
+    box-shadow: 0 0 0 4px rgb(159 165 178 / 0.2);
+}
+
+:root[data-theme='dark'] .portal-shell :is(button, [role='button']):disabled {
+    border-color: var(--portal-border);
+    color: var(--portal-subtle-text);
+}
+
+/* Light-mode utility interactions are reused across portal pages and dialogs. */
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(.hover\:bg-white:hover, .hover\:bg-slate-50:hover, .hover\:bg-gray-50:hover) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(
+        .hover\:bg-teal-50:hover,
+        .hover\:bg-teal-50\/40:hover,
+        .hover\:bg-teal-50\/50:hover,
+        .hover\:bg-teal-50\/60:hover,
+        .hover\:bg-teal-50\/70:hover,
+        .active\:bg-teal-100:active
+    ) {
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] :is(.portal-shell, .portal-modal) :is(.hover\:bg-red-50:hover, .active\:bg-red-100:active) {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(.hover\:border-slate-200:hover, .hover\:border-gray-200:hover) {
+    border-color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(.hover\:border-teal-300:hover, .hover\:border-teal-500:hover) {
+    border-color: var(--portal-accent) !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(.hover\:text-teal-700:hover, .hover\:text-teal-800:hover, .hover\:text-teal-900:hover) {
+    color: var(--portal-accent) !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-modal)
+    :is(button, a, input, select, textarea, [role='button'], [role='tab']):focus-visible {
+    outline-color: var(--portal-accent);
+    box-shadow: 0 0 0 4px rgb(159 165 178 / 0.2);
+}
+
+:root[data-theme='dark'] .portal-modal__panel {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface) !important;
+    box-shadow: 0 24px 56px rgb(0 0 0 / 0.42);
+}
+
+:root[data-theme='dark'] .portal-topbar {
+    border-color: var(--portal-border);
+    background: var(--portal-surface);
+}
+
+:root[data-theme='dark'] .portal-page-header {
+    border-color: var(--portal-border);
+    background: var(--portal-surface);
+    color: var(--portal-text);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.14);
+}
+
+/* Page titles can use inherited or utility-based colors; keep both readable on the dark header surface. */
+:root[data-theme='dark'] .portal-page-header :is(h1, h2, h3) {
+    color: var(--portal-text) !important;
+}
+
+/* Tailwind gradients can retain a literal white stop even after their utility surface is remapped. */
+:root[data-theme='dark'] .portal-shell :is(.bg-gradient-to-r, .bg-gradient-to-br) {
+    background-color: var(--portal-surface-raised) !important;
+    background-image: none !important;
+}
+
+:root[data-theme='dark'] .portal-logo {
+    border: 1px solid var(--portal-border);
+    background: var(--portal-text);
+    color: var(--portal-canvas) !important;
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.2);
+}
+
+:root[data-theme='dark'] .account-menu-trigger {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised);
+    color: var(--portal-text) !important;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+}
+
+:root[data-theme='dark'] .account-menu-trigger:hover,
+:root[data-theme='dark'] .account-menu-trigger[aria-expanded='true'] {
+    border-color: var(--portal-accent);
+    background: var(--portal-surface);
+}
+
+:root[data-theme='dark'] .account-menu-panel {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised) !important;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.34);
+}
+
+:root[data-theme='dark'] .account-menu-panel > :first-child {
+    border-color: var(--portal-border);
+    background: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .account-menu-avatar,
+:root[data-theme='dark'] .account-menu-role {
+    background-color: var(--portal-surface-raised) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .account-menu-panel :is(a, button):hover,
+:root[data-theme='dark'] .account-menu-panel :is(a, button):focus-visible {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+/* The protected inbox is a peer to the avatar account menu in the shared portal header. */
+:root[data-theme='dark'] .notification-bell-trigger {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised);
+    color: var(--portal-text) !important;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+}
+
+:root[data-theme='dark'] .notification-bell-trigger:hover,
+:root[data-theme='dark'] .notification-bell-trigger[aria-expanded='true'] {
+    border-color: var(--portal-accent);
+    background: var(--portal-surface);
+}
+
+:root[data-theme='dark'] .notification-bell-panel {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised) !important;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.34);
+}
+
+:root[data-theme='dark'] .notification-bell-header {
+    border-color: var(--portal-border);
+    background: var(--portal-surface) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .notification-bell-header :is(p, button) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .notification-bell-header button:hover,
+:root[data-theme='dark'] .notification-bell-header button:focus-visible {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown-panel {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised) !important;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.32);
+}
+
+:root[data-theme='dark'] .shared-dropdown-panel :is(input, button) {
+    background-color: transparent;
+}
+
+:root[data-theme='dark'] .shared-dropdown-panel button:hover,
+:root[data-theme='dark'] .shared-dropdown-panel button[aria-selected='true'] {
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .portal-shell table :is(th, td) {
+    border-color: var(--portal-border) !important;
+}
+
+:root[data-theme='dark'] .portal-shell table td {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .portal-shell table th {
+    background-color: var(--portal-surface-raised);
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .portal-shell table th :is(button, a, span) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .portal-shell table tbody tr:hover {
+    background-color: var(--portal-surface-raised);
+}
+
+:root[data-theme='dark'] :is(fieldset, fieldset legend) {
+    border-color: var(--portal-border);
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] select option {
+    background-color: var(--portal-input);
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] .avatar-upload-dropzone {
+    border-color: var(--portal-border);
+    background: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .avatar-upload-dropzone:hover {
+    border-color: var(--portal-accent);
+    background: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .portal-appearance {
+    border-color: var(--portal-border) !important;
+    background: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .portal-theme-option:not([aria-pressed='true']) {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .portal-theme-option:hover:not(:disabled) {
+    border-color: var(--portal-text) !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .theme-preview {
+    border-color: var(--portal-border);
+}
+
+/* Previews remain literal swatches, even while the surrounding portal is dark. */
+:root[data-theme='dark'] .theme-preview--light {
+    background: #ffffff !important;
+    color: #17343a;
+}
+
+:root[data-theme='dark'] .theme-preview--dark {
+    border-color: var(--portal-border);
+    background: var(--portal-canvas) !important;
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] [role='tablist'][data-tabbed-ui='surface'] {
+    border-color: var(--portal-border);
+    background-color: var(--portal-surface-raised);
+}
+
+:root[data-theme='dark'] [role='tablist'][data-tabbed-ui='surface'] > [role='tab'] {
+    color: var(--portal-text);
+}
+
+:root[data-theme='dark'] [role='tablist'][data-tabbed-ui='surface'] > [role='tab'][aria-selected='true'] {
+    border-color: #2d938a !important;
+    background-color: #1b7d76 !important;
+    color: #f0fdfa !important;
+}
+
+/* The dark portal follows the approved five-color reference palette: Gray
+   Chateau, Waterloo, Trout, Tuna, and Shark. Keep the override broad so
+   lazy-loaded admin/root pages and shared dialogs cannot reintroduce
+   light-theme utility fills. */
+:root[data-theme='dark']
+    :is(
+        [class*='bg-teal-'],
+        [class*='bg-emerald-'],
+        [class*='bg-sky-'],
+        [class*='bg-amber-'],
+        [class*='bg-red-'],
+        [class*='bg-violet-'],
+        [class*='bg-rose-'],
+        [class*='bg-cyan-'],
+        [class*='bg-indigo-'],
+        [class*='bg-green-']
+    ) {
+    background-color: var(--portal-surface) !important;
+}
+
+/* Active facility context is a live-status signal, so it remains green rather
+   than inheriting the portal's otherwise neutral utility-fill palette. */
+:root[data-theme='dark'] [data-facility-active-indicator] {
+    background-color: #10b981 !important;
+}
+
+:root[data-theme='dark']
+    :is(
+        [class*='text-teal-'],
+        [class*='text-emerald-'],
+        [class*='text-sky-'],
+        [class*='text-amber-'],
+        [class*='text-red-'],
+        [class*='text-violet-'],
+        [class*='text-rose-'],
+        [class*='text-cyan-'],
+        [class*='text-indigo-'],
+        [class*='text-green-']
+    ) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark']
+    :is(
+        [class*='border-teal-'],
+        [class*='border-emerald-'],
+        [class*='border-sky-'],
+        [class*='border-amber-'],
+        [class*='border-red-'],
+        [class*='border-violet-'],
+        [class*='border-rose-'],
+        [class*='border-cyan-'],
+        [class*='border-indigo-'],
+        [class*='border-green-']
+    ) {
+    border-color: var(--portal-border) !important;
+}
+
+/* Admin and root use identical navigation anatomy. A dedicated rule keeps
+   their persistent and drawer sidebars within the neutral system. */
+:root[data-theme='dark'] .portal-shell > aside {
+    border-color: var(--portal-border) !important;
+    background: var(--portal-canvas) !important;
+    color: var(--portal-text) !important;
+}
+
+/* Keep the workspace canvas darker than its cards, tables, and dialog layers. */
+:root[data-theme='dark'] .portal-shell > main {
+    background: var(--portal-canvas);
+}
+
+:root[data-theme='dark'] .portal-shell > aside :is(.text-white, .text-teal-50, .text-teal-100) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .portal-shell > aside .text-teal-200 {
+    color: var(--portal-subtle-text) !important;
+}
+
+:root[data-theme='dark'] .portal-shell > aside :is(a, button):hover {
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .portal-shell > aside a[aria-current='page'] {
+    background-color: var(--portal-text) !important;
+    color: var(--portal-canvas) !important;
+}
+
+:root[data-theme='dark'] .portal-shell > aside :is(section, div)[class*='bg-'] {
+    background-color: var(--portal-surface) !important;
+}
+
+/* The signed-in account block is part of the navigation, not a raised card. */
+:root[data-theme='dark'] .portal-shell > aside > :last-child {
+    background-color: var(--portal-canvas) !important;
+}
+
+:root[data-theme='dark'] .portal-logo {
+    border-color: var(--portal-border);
+    background: var(--portal-text) !important;
+    color: var(--portal-canvas) !important;
+    box-shadow: none;
+}
+
+:root[data-theme='dark'] .portal-topbar,
+:root[data-theme='dark'] .portal-page-header {
+    border-color: var(--portal-border);
+    background: var(--portal-surface) !important;
+    box-shadow: none;
+}
+
+:root[data-theme='dark'] .portal-modal__panel,
+:root[data-theme='dark'] .account-menu-panel,
+:root[data-theme='dark'] .shared-dropdown-panel {
+    border-color: var(--portal-border) !important;
+    background: var(--portal-surface) !important;
+    box-shadow: 0 24px 56px rgb(0 0 0 / 0.35);
+}
+
+:root[data-theme='dark'] .portal-modal :is(header, footer) {
+    background-color: var(--portal-surface) !important;
+    border-color: var(--portal-border) !important;
+}
+
+:root[data-theme='dark'] :is(input, select, textarea):focus,
+:root[data-theme='dark'] :is(button, a, input, select, textarea, [role='button'], [role='tab']):focus-visible {
+    border-color: var(--portal-text) !important;
+    outline-color: var(--portal-text) !important;
+    box-shadow: 0 0 0 4px rgb(159 165 178 / 0.22) !important;
+}
+
+/* The sidebar is deliberately deeper than the workspace; identity remains one quiet step above it. */
+:root[data-theme='dark'] .portal-shell > aside {
+    background: var(--portal-sidebar) !important;
+}
+
+:root[data-theme='dark'] .portal-shell > aside > :last-child {
+    background-color: var(--portal-sidebar-account) !important;
+}
+
+/* Keep the read-only account footer darker than navigation, even when its utility class is remapped. */
+:root[data-theme='dark'] .portal-shell > aside > :is(section[aria-label='Signed-in user'], div:last-child) {
+    background-color: var(--portal-sidebar-account) !important;
+}
+
+/* The top bar is the clinical accent field, while workspace components remain restrained. */
+:root[data-theme='dark'] .portal-topbar {
+    background: #13413f !important;
+}
+
+:root[data-theme='dark'] .portal-topbar .portal-sidebar-toggle {
+    background-color: #0a4c48 !important;
+    border: 0 #135a55 !important;
+    color: #d5f5ee !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme='dark'] .portal-topbar .portal-sidebar-toggle:hover {
+    border-color: #0b514c !important;
+    background-color: #0e6761 !important;
+}
+
+:root[data-theme='dark'] .portal-topbar .notification-bell-trigger {
+    border-color: var(--portal-border);
+    background-color: var(--portal-surface-raised) !important;
+    color: var(--portal-text) !important;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+}
+
+:root[data-theme='dark'] .portal-topbar .notification-bell-trigger:hover,
+:root[data-theme='dark'] .portal-topbar .notification-bell-trigger[aria-expanded='true'] {
+    border-color: var(--portal-accent);
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .portal-topbar .portal-sidebar-toggle:focus-visible {
+    outline-color: #99f6e4 !important;
+    box-shadow: 0 0 0 4px rgb(153 246 228 / 0.2) !important;
+}
+
+/* The dark admin shell is intentionally borderless; content-component borders remain intact. */
+:root[data-theme='dark'] .admin-portal-shell > aside {
+    border-right-color: transparent !important;
+}
+
+:root[data-theme='dark'] .admin-portal-shell .portal-topbar {
+    border-bottom-color: transparent !important;
+}
+
+:root[data-theme='dark'] .admin-portal-shell .admin-sidebar-facility {
+    border-top-color: transparent !important;
+    border-bottom-color: transparent !important;
+}
+
+/* Right-workspace components use a border 10% darker than the shared dark surface border. */
+:root[data-theme='dark']
+    .portal-shell
+    > main
+    :is(
+        .border-slate-100,
+        .border-slate-200,
+        .border-slate-300,
+        .border-gray-200,
+        .border-gray-300,
+        .border-teal-100,
+        .border-teal-300,
+        .border-teal-900,
+        .border-teal-950,
+        .divide-slate-100,
+        .divide-slate-200
+    ) {
+    border-color: var(--portal-border) !important;
+}
+
+/* The account menu continues the navigation ground rather than floating as a light card. */
+:root[data-theme='dark'] .account-menu-panel,
+:root[data-theme='dark'] .account-menu-panel > :first-child {
+    background: var(--portal-sidebar) !important;
+}
+
+:root[data-theme='dark'] .account-menu-panel .text-red-700 {
+    color: #fb7185 !important;
+}
+
+:root[data-theme='dark'] .account-menu-panel .text-red-700:hover,
+:root[data-theme='dark'] .account-menu-panel .text-red-700:focus-visible {
+    background-color: rgb(225 29 72 / 0.18) !important;
+    color: #fda4af !important;
+}
+
+/* Preserve the clinical color cues on profile-photo controls and missing avatars. */
+:root[data-theme='dark'] .avatar-upload-heading-icon {
+    border-color: #5eead4 !important;
+    background-color: #134e4a !important;
+    color: #99f6e4 !important;
+}
+
+:root[data-theme='dark'] .avatar-upload-placeholder-icon {
+    background-color: #e6f7f3 !important;
+    color: #0f766e !important;
+}
+
+:root[data-theme='dark'] .portal-avatar-fallback {
+    border-color: #99f6e4 !important;
+    background-color: #e6f7f3 !important;
+    color: #0f766e !important;
+}
+
+/* Dashboard metrics are semantic scan points, not neutral content cards. */
+:root[data-theme='dark'] .dashboard-metrics .dashboard-metric--appointments {
+    border-color: #0f766e !important;
+    background-color: #115e59 !important;
+    color: #ecfeff !important;
+}
+
+:root[data-theme='dark'] .dashboard-metrics .dashboard-metric--standard {
+    border-color: #155e75 !important;
+    background-color: #163544 !important;
+    color: #dbeafe !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .root-dashboard-metric__accent {
+    filter: saturate(1.25) brightness(1.15);
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .root-dashboard-metric__icon {
+    background-color: color-mix(in srgb, currentColor 16%, var(--portal-surface)) !important;
+}
+
+/* Specialization volumes keep a visible clinical fill instead of being neutralized with other teal utilities. */
+:root[data-theme='dark'] .root-specialization-bar-track {
+    background-color: #134e4a !important;
+}
+
+:root[data-theme='dark'] .root-specialization-bar-fill {
+    background-color: #2dd4bf !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-teal-500 {
+    background-color: #14b8a6 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-sky-500 {
+    background-color: #38bdf8 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-violet-500 {
+    background-color: #8b5cf6 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-rose-500 {
+    background-color: #fb7185 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-emerald-500 {
+    background-color: #34d399 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-cyan-500 {
+    background-color: #22d3ee !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-amber-500 {
+    background-color: #fbbf24 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-indigo-500 {
+    background-color: #818cf8 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-teal-50 {
+    background-color: #134e4a !important;
+    color: #5eead4 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-sky-50 {
+    background-color: #0c4a6e !important;
+    color: #7dd3fc !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-violet-50 {
+    background-color: #4c1d95 !important;
+    color: #c4b5fd !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-rose-50 {
+    background-color: #881337 !important;
+    color: #fda4af !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-emerald-50 {
+    background-color: #064e3b !important;
+    color: #6ee7b7 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-cyan-50 {
+    background-color: #164e63 !important;
+    color: #67e8f9 !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-amber-50 {
+    background-color: #78350f !important;
+    color: #fcd34d !important;
+}
+
+:root[data-theme='dark'] .root-dashboard-metric .bg-indigo-50 {
+    background-color: #312e81 !important;
+    color: #a5b4fc !important;
+}
+
+/* Semantic feedback must retain a distinct hue in dark mode. Generic utility
+   remapping intentionally neutralizes most surfaces, but alerts, notices, and
+   status chips communicate urgency and cannot rely on text or icon alone. */
+:root[data-theme='dark'] :is(.portal-notice--info, .portal-alert--info, .portal-status-chip--info) {
+    border-color: #0e7490 !important;
+    background-color: #083344 !important;
+    color: #bae6fd !important;
+}
+
+:root[data-theme='dark'] :is(.portal-notice--success, .portal-alert--success, .portal-status-chip--success) {
+    border-color: #059669 !important;
+    background-color: #064e3b !important;
+    color: #a7f3d0 !important;
+}
+
+:root[data-theme='dark'] :is(.portal-notice--warning, .portal-alert--warning, .portal-status-chip--warning) {
+    border-color: #d97706 !important;
+    background-color: #78350f !important;
+    color: #fde68a !important;
+}
+
+:root[data-theme='dark'] :is(.portal-notice--danger, .portal-alert--danger, .portal-status-chip--danger) {
+    border-color: #dc2626 !important;
+    background-color: #7f1d1d !important;
+    color: #fecaca !important;
+}
+
+/* Alerts retain type-specific icon wells after broad utility-color remapping. */
+:root[data-theme='dark'] .portal-alert__icon--info {
+    background-color: #0c4a6e !important;
+    color: #bae6fd !important;
+}
+
+:root[data-theme='dark'] .portal-alert__icon--success {
+    background-color: #065f46 !important;
+    color: #a7f3d0 !important;
+}
+
+:root[data-theme='dark'] .portal-alert__icon--warning {
+    background-color: #92400e !important;
+    color: #fde68a !important;
+}
+
+:root[data-theme='dark'] .portal-alert__icon--danger {
+    background-color: #991b1b !important;
+    color: #fecaca !important;
+}
+
+/* Inbox entries use a persistent, recognizable activity icon in addition to unread state. */
+:root[data-theme='dark'] .notification-item-icon {
+    background-color: var(--portal-surface) !important;
+    color: var(--portal-accent) !important;
+}
+
+:root[data-theme='dark'] .confirmation-dialog__icon--warning,
+:root[data-theme='dark'] .confirmation-dialog__confirm--warning {
+    border-color: #d97706 !important;
+    background-color: #92400e !important;
+    color: #fef3c7 !important;
+}
+
+:root[data-theme='dark'] .confirmation-dialog__confirm--warning:hover {
+    background-color: #78350f !important;
+}
+
+:root[data-theme='dark'] .confirmation-dialog__icon--success,
+:root[data-theme='dark'] .confirmation-dialog__confirm--success {
+    border-color: #059669 !important;
+    background-color: #065f46 !important;
+    color: #d1fae5 !important;
+}
+
+:root[data-theme='dark'] .confirmation-dialog__icon--danger,
+:root[data-theme='dark'] .confirmation-dialog__confirm--danger {
+    border-color: #dc2626 !important;
+    background-color: #991b1b !important;
+    color: #fee2e2 !important;
+}
+
+/* Form controls sit one further 5% step above their dark-mode parent surfaces. */
+:root[data-theme='dark'] .shared-dropdown > button,
+:root[data-theme='dark'] .announcement-editor {
+    border-color: #526575 !important;
+    background-color: var(--portal-input) !important;
+}
+
+/* Dropdowns are controls, not actions: retain an input-like neutral surface in low light. */
+:root[data-theme='dark'] .shared-dropdown__trigger--default {
+    border-color: #526575 !important;
+    background-color: var(--portal-input) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__trigger--default:hover:not(:disabled),
+:root[data-theme='dark'] .shared-dropdown__trigger--default[aria-expanded='true'] {
+    border-color: var(--portal-accent) !important;
+    background-color: var(--portal-control) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__trigger--integrated,
+:root[data-theme='dark'] .shared-dropdown__trigger--integrated :is(.shared-dropdown__value, .shared-dropdown__label) {
+    background-color: transparent !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark']
+    .shared-dropdown
+    :is(.shared-dropdown__value, .shared-dropdown__label, .shared-dropdown__option-label) {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark']
+    .shared-dropdown
+    :is(.shared-dropdown__description, .shared-dropdown__option-description, .shared-dropdown__empty) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__chevron {
+    border-color: var(--portal-accent) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown-panel {
+    border-color: #526575 !important;
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown-panel > div:first-child {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__search {
+    border-color: #526575 !important;
+    background-color: var(--portal-input) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__option {
+    border-color: var(--portal-border) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .shared-dropdown__option[aria-selected='true'],
+:root[data-theme='dark'] .shared-dropdown__option[data-highlighted='true'],
+:root[data-theme='dark'] .shared-dropdown__option:hover {
+    background-color: #134e4a !important;
+    color: #ccfbf1 !important;
+}
+
+/* Surface and underline tabs retain their hierarchy after the utility-color remap. */
+:root[data-theme='dark'] .tabbed-ui--underline {
+    border-color: var(--portal-border) !important;
+}
+
+:root[data-theme='dark'] .tabbed-ui--underline > [role='tab']:not([aria-selected='true']) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .tabbed-ui--underline > [role='tab']:hover:not(:disabled) {
+    color: var(--portal-accent) !important;
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .tabbed-ui--surface {
+    border-color: #526575 !important;
+    background-color: var(--portal-surface-raised) !important;
+}
+
+:root[data-theme='dark'] .tabbed-ui--surface > [role='tab']:not([aria-selected='true']) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .tabbed-ui--surface > [role='tab']:hover:not(:disabled) {
+    background-color: var(--portal-control) !important;
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .portal-page-actions {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark'] .theme-switch__track {
+    border-color: #526575;
+    background-color: var(--portal-surface-raised);
+    color: var(--portal-muted-text);
+}
+
+:root[data-theme='dark'] .theme-switch[aria-checked='true'] .theme-switch__track {
+    border-color: #2dd4bf;
+    background-color: #0f766e;
+    color: #ffffff;
+}
+
+:root[data-theme='dark'] .theme-switch__thumb {
+    background-color: #d8e2ea;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+/* Keep the moon visible when the thumb rests on the dark-theme end of the switch. */
+:root[data-theme='dark'] .theme-switch[aria-checked='true'] .theme-switch__thumb {
+    background-color: #123c43;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.48);
+}
+
+/* Light mode uses a pale mint tile for utility-card icons; preserve that distinct cue in dark mode. */
+:root[data-theme='dark'] .portal-accent-icon {
+    background-color: #134e4a !important;
+    color: #99f6e4 !important;
+}
+
+:root[data-theme='dark'] .group:hover .portal-accent-icon {
+    background-color: #0f766e !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme='dark'] .portal-pagination__input {
+    border-color: #526575 !important;
+    background-color: var(--portal-input) !important;
+    color: var(--portal-text) !important;
+}
+
+/* Overlay rows and feedback actions retain their own interaction layer in low light. */
+:root[data-theme='dark'] .account-menu-panel :is(a, button),
+:root[data-theme='dark'] .notification-bell-panel [role='tabpanel'] > ul > li > button {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] .account-menu-panel :is(a, button):hover,
+:root[data-theme='dark'] .account-menu-panel :is(a, button):focus-visible,
+:root[data-theme='dark'] .notification-bell-panel [role='tabpanel'] > ul > li > button:hover,
+:root[data-theme='dark'] .notification-bell-panel [role='tabpanel'] > ul > li > button:focus-visible {
+    background-color: var(--portal-control) !important;
+}
+
+:root[data-theme='dark'] .notification-bell-panel [role='tabpanel'] > ul > li {
+    border-color: var(--portal-border) !important;
+    background-color: var(--portal-surface) !important;
+}
+
+:root[data-theme='dark']
+    .notification-bell-panel
+    :is(.text-slate-800, .text-slate-600, .text-slate-500, .text-slate-400) {
+    color: var(--portal-muted-text) !important;
+}
+
+:root[data-theme='dark'] .notification-bell-panel .text-slate-800 {
+    color: var(--portal-text) !important;
+}
+
+:root[data-theme='dark'] :is(.portal-alert, .portal-notice) {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.28);
+}
+
+:root[data-theme='dark'] .announcement-editor > :first-child {
+    border-color: #526575 !important;
+    background-color: var(--portal-control) !important;
+}
+
+/* Match explicit base fills so hover-only colors leave secondary and outlined actions intact. */
+:root[data-theme='dark'] :is(.portal-shell, .portal-page, .portal-modal) :is(button, [role='button']).bg-clinical,
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-teal-600, .bg-teal-700, .bg-teal-800, .bg-teal-900) {
+    border-color: #2d938a !important;
+    background-color: #1b7d76 !important;
+    color: #f0fdfa !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']).bg-clinical:not(:disabled):hover,
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-teal-600, .bg-teal-700, .bg-teal-800, .bg-teal-900):not(:disabled):hover {
+    background-color: #126c66 !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-emerald-600, .bg-emerald-700, .bg-emerald-800, .bg-emerald-900) {
+    border-color: #299877 !important;
+    background-color: #117f60 !important;
+    color: #ecfdf5 !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-emerald-600, .bg-emerald-700, .bg-emerald-800, .bg-emerald-900):not(
+        :disabled
+    ):hover {
+    background-color: #087154 !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-red-600, .bg-red-700, .bg-red-800, .bg-red-900),
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-rose-600, .bg-rose-700, .bg-rose-800, .bg-rose-900) {
+    border-color: #e35d7f !important;
+    background-color: #c51e46 !important;
+    color: #fff1f2 !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-red-600, .bg-red-700, .bg-red-800, .bg-red-900):not(:disabled):hover,
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-rose-600, .bg-rose-700, .bg-rose-800, .bg-rose-900):not(:disabled):hover {
+    background-color: #aa163a !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-sky-600, .bg-sky-700, .bg-sky-800, .bg-sky-900) {
+    border-color: #4da6c2 !important;
+    background-color: #167ca1 !important;
+    color: #f0f9ff !important;
+}
+
+:root[data-theme='dark']
+    :is(.portal-shell, .portal-page, .portal-modal)
+    :is(button, [role='button']):is(.bg-amber-600, .bg-amber-700, .bg-amber-800, .bg-amber-900) {
+    border-color: #e69a3e !important;
+    background-color: #b95a12 !important;
+    color: #fffbeb !important;
+}

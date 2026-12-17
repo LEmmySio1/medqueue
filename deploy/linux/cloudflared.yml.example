@@ -1,0 +1,13 @@
+tunnel: 57b0a08e-52b6-496b-b88b-e6a00f3ef3d8
+credentials-file: /etc/cloudflared/57b0a08e-52b6-496b-b88b-e6a00f3ef3d8.json
+
+ingress:
+    - hostname: medqueue.napps.fyi
+      service: http://127.0.0.1:80
+      originRequest:
+          httpHostHeader: medqueue.local
+    - hostname: api-medqueue.napps.fyi
+      service: http://127.0.0.1:8080
+      originRequest:
+          httpHostHeader: api.medqueue.local
+    - service: http_status:404

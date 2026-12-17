@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MedQueue Flow Offline</title>
+    </head>
+    <body
+        style="
+            margin: 0;
+            background: #f8fafc;
+            color: #172033;
+            font:
+                16px system-ui,
+                sans-serif;
+        "
+    >
+        <main style="max-width: 42rem; margin: 12vh auto; padding: 2rem">
+            <p
+                style="
+                    color: #0f766e;
+                    font-weight: 700;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                    font-size: 0.75rem;
+                "
+            >
+                MedQueue Flow
+            </p>
+            <h1 style="font-size: 2rem; margin: 0.5rem 0">You’re offline</h1>
+            <p style="line-height: 1.6">
+                This page has not been saved on this device. Live clinical information and changes always require a
+                connection.
+            </p>
+            <button
+                type="button"
+                onclick="location.reload()"
+                style="
+                    margin-top: 1rem;
+                    border: 0;
+                    border-radius: 4px;
+                    background: #0f766e;
+                    color: white;
+                    padding: 0.75rem 1rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                "
+            >
+                Try again
+            </button>
+        </main>
+        <script>
+            addEventListener('online', () => location.reload());
+        </script>
+    </body>
+</html>

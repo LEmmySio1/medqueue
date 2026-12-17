@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        /* Specify ECMAScript target version */
+        "module": "nodenext",
+        /* Specify module code generation */
+        "rootDir": "./src",
+        /* Specify the root folder of input files */
+        "outDir": "./dist",
+        /* Redirect output structure to the directory */
+        "esModuleInterop": true,
+        /* Emit additional JavaScript to ease support for importing CommonJS modules */
+        "forceConsistentCasingInFileNames": true,
+        /* Ensure that casing is correct in imports */
+        "strict": true,
+        /* Enable all strict type-checking options */
+        "erasableSyntaxOnly": true,
+        /* Keep source compatible with Node.js strip-only TypeScript execution. */
+        "skipLibCheck": true,
+        /* Skip type checking of declaration files */
+        "moduleResolution": "nodenext",
+        /* Resolve source imports as Node.js ESM modules. */
+        "allowImportingTsExtensions": true,
+        /* Permit the project's explicit source-extension imports. */
+        "rewriteRelativeImportExtensions": true
+        /* Rewrite relative TypeScript imports to JavaScript in emitted output. */
+    },
+    "include": ["src/**/*"],
+    "exclude": ["src/database/migrations"]
+    /* Specify files to include in compilation */
+}
